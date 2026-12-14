@@ -16,6 +16,10 @@
       <div class="topbar-actions">
         <button id="btn-earthview" class="toggle" aria-pressed="false" title="Pin camera to Earth">Earth view</button>
         <button id="btn-truescale" class="toggle" aria-pressed="false" title="Show bodies at true size relative to orbit distances">True scale</button>
+        <button id="btn-dwarfs" class="toggle" aria-pressed="false" title="Show the five dwarf planets (positions indicative — see About)">Dwarf planets</button>
+        <button id="btn-scale" class="toggle" title="2D size comparison and distance ladder">Scale</button>
+        <button id="btn-quiz" class="toggle" title="Solar system quiz">Quiz</button>
+        <button id="btn-glossary" class="toggle" title="NASA science glossary">Glossary</button>
         <button id="btn-about" class="toggle" title="About this model">About</button>
       </div>
     </header>
@@ -55,6 +59,24 @@
     <dialog id="about">
       <h2>About this model</h2>
       <div id="about-body"></div>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+
+    <dialog id="glossary" class="wide-dialog">
+      <h2>Glossary <span class="dialog-source">NASA Science glossary · per-term source links</span></h2>
+      <div id="glossary-body"></div>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+
+    <dialog id="scale" class="wide-dialog">
+      <h2>Scale tools <span class="dialog-source">2D comparison · numbers from the project's cited data</span></h2>
+      <div id="scale-body"></div>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+
+    <dialog id="quiz" class="wide-dialog">
+      <h2>Quiz</h2>
+      <div id="quiz-body"></div>
       <form method="dialog"><button>Close</button></form>
     </dialog>
   </div>

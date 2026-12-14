@@ -1,0 +1,167 @@
+{
+  "_source": {
+    "name": "Curated conceptual quiz bank",
+    "note": "Editorially curated conceptual questions; every answer is verifiable against the cited NASA Science glossary definition (fetched 2026-12-14). Data-generated recall questions come from facts.json at runtime and are not stored here.",
+    "glossarySource": "https://science.nasa.gov/universe/glossary/",
+    "retrieved": "2026-12-14",
+    "license": "Questions editorial; underlying definitions: U.S. Government work, public domain (science.nasa.gov)"
+  },
+  "items": [
+    {
+      "id": "au",
+      "question": "What is an astronomical unit (AU)?",
+      "choices": [
+        "A unit of time equal to Earth's rotation period",
+        "A unit of length: the average Earth–Sun distance, formally 149,597,870.7 km",
+        "The distance light travels in one year",
+        "The average Earth–Moon distance"
+      ],
+      "answer": 1,
+      "explain": "NASA defines the AU as approximating the average Earth–Sun distance, formally 149,597,870.7 km.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#astronomical-unit"
+    },
+    {
+      "id": "perihelion",
+      "question": "What is the perihelion of an orbit?",
+      "choices": [
+        "The point farthest from the Sun",
+        "The point where an orbit crosses the ecliptic",
+        "The point closest to the Sun",
+        "The ascending node of the orbit"
+      ],
+      "answer": 2,
+      "explain": "Perihelion is the closest point in an orbit around the Sun — the Sun-specific name for periapsis.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#periapsis"
+    },
+    {
+      "id": "seasons",
+      "question": "What primarily causes Earth's seasons?",
+      "choices": [
+        "Earth's distance from the Sun changing over the year",
+        "The tilt of Earth's rotational axis combined with its orbit",
+        "The Moon's gravitational pull",
+        "Cycles of solar activity"
+      ],
+      "answer": 1,
+      "explain": "NASA: seasons are periodic weather changes caused by the tilt of a planet's rotational axis and its orbit around the Sun.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#season"
+    },
+    {
+      "id": "tidally-locked",
+      "question": "What does it mean for a body to be tidally locked to what it orbits?",
+      "choices": [
+        "Its orbit is perfectly circular",
+        "It has no atmosphere",
+        "It does not rotate at all",
+        "Its rotation has slowed so the same side always faces what it orbits"
+      ],
+      "answer": 3,
+      "explain": "Gravitational interactions slow a body's rotation over millions of years until the same side faces the object it orbits.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#tidally-locked"
+    },
+    {
+      "id": "transit",
+      "question": "In observational astronomy, what is a transit?",
+      "choices": [
+        "The passage of a smaller body across the face of a larger one, as seen from an observer",
+        "The moment two planets pass closest to each other",
+        "A planet crossing the plane of the ecliptic",
+        "The Moon passing behind the Sun"
+      ],
+      "answer": 0,
+      "explain": "A transit is a body crossing the face of a larger body — e.g. a planet crossing the Sun's disk; exoplanet hunts rely on it.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#transit"
+    },
+    {
+      "id": "ecliptic",
+      "question": "What is the ecliptic?",
+      "choices": [
+        "The Sun's equatorial plane",
+        "The plane of the Milky Way",
+        "The plane of Earth's orbit — the Sun's apparent year-long path on the sky",
+        "The boundary of the Solar System"
+      ],
+      "answer": 2,
+      "explain": "The ecliptic is the plane of Earth's orbit, seen from Earth as the Sun's apparent annual path; eclipses happen near it.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#ecliptic"
+    },
+    {
+      "id": "solar-eclipse",
+      "question": "What happens during a solar eclipse?",
+      "choices": [
+        "Earth passes between the Sun and the Moon",
+        "The Sun briefly goes out",
+        "The Moon passes precisely between Earth and the Sun, blocking it",
+        "A planet casts a shadow on Earth"
+      ],
+      "answer": 2,
+      "explain": "In a solar eclipse the Moon passes precisely between Earth and the Sun; in a total eclipse the Sun is fully blocked for at most ~7.5 minutes.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#solar-eclipse"
+    },
+    {
+      "id": "snow-line",
+      "question": "What is the snow line around a star?",
+      "choices": [
+        "The outer edge of a planet's atmosphere where it freezes",
+        "The distance beyond which volatile compounds condense into solid ice grains",
+        "The boundary of the asteroid belt",
+        "The point where a comet's tail ignites"
+      ],
+      "answer": 1,
+      "explain": "Beyond the snow line it is cold enough for volatiles like water, CO₂ or methane to freeze — different compounds freeze at different distances.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#snow-line"
+    },
+    {
+      "id": "dwarf-planet",
+      "question": "What sets a dwarf planet apart from a planet?",
+      "choices": [
+        "It does not orbit the Sun directly",
+        "It is not nearly round",
+        "It orbits a moon instead of the Sun",
+        "It has not cleared its orbital neighbourhood of similar-sized objects"
+      ],
+      "answer": 3,
+      "explain": "A dwarf planet orbits the Sun and is round, but unlike a planet it is not massive enough to clear its orbital path.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#dwarf-planet"
+    },
+    {
+      "id": "retrograde",
+      "question": "What is retrograde motion?",
+      "choices": [
+        "Motion opposite to the preferred direction of motion in the solar system",
+        "Motion faster than the body's average speed",
+        "Any perfectly circular orbit",
+        "Motion around a moon instead of the Sun"
+      ],
+      "answer": 0,
+      "explain": "Retrograde motion runs opposite to the solar system's preferred (counterclockwise, viewed from the ecliptic north) direction.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#retrograde"
+    },
+    {
+      "id": "solar-flare",
+      "question": "What is a solar flare?",
+      "choices": [
+        "A sudden, intense increase of radiation from the Sun's atmosphere",
+        "The total disruption of the Sun's surface",
+        "A permanently dark spot on the Sun",
+        "A years-long surge of the solar wind"
+      ],
+      "answer": 0,
+      "explain": "Flares are sudden intense brightenings, typically associated with sunspots, lasting seconds to hours and emitting high-energy particles and radiation.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#solar-flare"
+    },
+    {
+      "id": "occultation",
+      "question": "What is an occultation?",
+      "choices": [
+        "Two bodies colliding",
+        "A body passing through another's shadow",
+        "One body being hidden by another passing in front of it, as seen from an observer",
+        "The Sun passing behind a planet"
+      ],
+      "answer": 2,
+      "explain": "An occultation conceals one body behind another — e.g. the Moon occulting a star.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#occultation"
+    }
+  ]
+}

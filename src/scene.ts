@@ -8,11 +8,15 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
-import { bodies, facts, orbitPath, SUN_RADIUS_KM, auToKm } from "./model";
+import { bodies, facts, dwarfs, orbitPath, orbitPathFor, SUN_RADIUS_KM, auToKm } from "./model";
 import type { Vec3 } from "./kepler";
 
 const AU_KM = auToKm;
 const MOON_RADIUS_KM = 1737.4; // NASA planetary fact sheet
+// Dwarf planets carry no sourced radii in the project data (SBDB phys_par has
+// only H and rotation period), so they render at one uniform decorative size —
+// disclosed in the About dialog and per-body panels; hidden in true-scale mode.
+export const DWARF_DECOR_KM = 1000;
 const TEX: Record<string, string> = {
   mercury: "textures/2k_mercury.jpg",
   venus: "textures/2k_venus_atmosphere.jpg",
@@ -27,6 +31,9 @@ const TEX: Record<string, string> = {
 const BASE_COLOR: Record<string, number> = {
   mercury: 0x9c8e82, venus: 0xe0c9a0, earth: 0x3a6ea5, mars: 0xc15930,
   jupiter: 0xd8ca9d, saturn: 0xead6b8, uranus: 0x9fe3e3, neptune: 0x4b70dd,
+};
+const DWARF_COLOR: Record<string, number> = {
+  pluto: 0xc9b7a2, ceres: 0x8e8a84, haumea: 0xd4c5b0, makemake: 0xd8cbb8, eris: 0xbfc4cc,
 };
 
 /** Decorative size: compressed power scale in AU (never claim accuracy in this mode). */
@@ -46,8 +53,11 @@ export interface SceneHandles {
   planetMeshes: Map<string, THREE.Mesh>;
   sunMesh: THREE.Mesh;
   moonMesh: THREE.Mesh;
+  dwarfMeshes: Map<string, THREE.Mesh>;
   orbitLines: Map<string, THREE.Line>;
+  dwarfOrbitLines: Map<string, THREE.Line>;
   setTrueScale(on: boolean): void;
+  setDwarfsVisible(on: boolean): void;
   resize(): void;
   render(): void;
   pick(clientX: number, clientY: number): string | null;
@@ -154,6 +164,37 @@ export async function createScene(canvas: HTMLCanvasElement): Promise<SceneHandl
   moonMesh.name = "moon";
   scene.add(moonMesh);
 
+  // Dwarf planets: same Kepler path as the planets (fixed-element form from
+  // SBDB), uniform decorative size (no sourced radii), own orbit lines. Hidden
+  // until toggled on, and hidden entirely in true-scale mode.
+  const dwarfMeshes = new Map<string, THREE.Mesh>();
+  const dwarfOrbitLines = new Map<string, THREE.Line>();
+  for (const d of dwarfs) {
+    const mesh = new THREE.Mesh(
+      new THREE.SphereGeometry(decorativeRadius(DWARF_DECOR_KM), 24, 16),
+      new THREE.MeshStandardMaterial({ color: DWARF_COLOR[d.id] ?? 0xaaaaaa, roughness: 1 })
+    );
+    mesh.name = d.id;
+    mesh.visible = false;
+    scene.add(mesh);
+    dwarfMeshes.set(d.id, mesh);
+
+    const pts = orbitPathFor(d.el, jd0).map(eclToThree);
+    const line = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(pts),
+      new THREE.LineBasicMaterial({ color: 0x6a5a80, transparent: true, opacity: 0.4 })
+    );
+    line.visible = false;
+    scene.add(line);
+    dwarfOrbitLines.set(d.id, line);
+  }
+  let dwarfsWanted = false;
+  function applyDwarfVisibility() {
+    const on = dwarfsWanted && !trueScale;
+    for (const m of dwarfMeshes.values()) m.visible = on;
+    for (const l of dwarfOrbitLines.values()) l.visible = on;
+  }
+
   // Post-processing: bloom for the sun (desktop only; mobile keeps raw render)
   const isCoarse = window.matchMedia("(pointer: coarse)").matches;
   let composer: EffectComposer | null = null;
@@ -181,6 +222,9 @@ export async function createScene(canvas: HTMLCanvasElement): Promise<SceneHandl
     const mr = trueScale ? MOON_RADIUS_KM / AU_KM : decorativeRadius(MOON_RADIUS_KM);
     moonMesh.geometry.dispose();
     moonMesh.geometry = new THREE.SphereGeometry(mr, 24, 16);
+    // Dwarf planets have no sourced radii, so true scale cannot represent them:
+    // hide rather than misrepresent (disclosed in About).
+    applyDwarfVisibility();
   }
 
   const raycaster = new THREE.Raycaster();
@@ -191,14 +235,15 @@ export async function createScene(canvas: HTMLCanvasElement): Promise<SceneHandl
       -((clientY - rect.top) / rect.height) * 2 + 1
     );
     raycaster.setFromCamera(ndc, camera);
-    const targets = [sunMesh, ...planetMeshes.values(), moonMesh];
+    const targets = [sunMesh, ...planetMeshes.values(), moonMesh,
+      ...[...dwarfMeshes.values()].filter((m) => m.visible)];
     const hits = raycaster.intersectObjects(targets, false);
     return hits.length ? (hits[0].object.name || null) : null;
   }
 
   function labelPos(id: string): THREE.Vector3 | null {
-    const m = id === "sun" ? sunMesh : id === "moon" ? moonMesh : planetMeshes.get(id);
-    if (!m) return null;
+    const m = id === "sun" ? sunMesh : id === "moon" ? moonMesh : planetMeshes.get(id) ?? dwarfMeshes.get(id);
+    if (!m || !m.visible) return null;
     return m.position.clone();
   }
 
@@ -220,8 +265,9 @@ export async function createScene(canvas: HTMLCanvasElement): Promise<SceneHandl
 
   return {
     renderer, scene, camera, controls,
-    planetMeshes, sunMesh, moonMesh, orbitLines,
+    planetMeshes, sunMesh, moonMesh, dwarfMeshes, orbitLines, dwarfOrbitLines,
     setTrueScale(on) { trueScale = on; applyScale(); },
+    setDwarfsVisible(on) { dwarfsWanted = on; applyDwarfVisibility(); },
     resize, render, pick, labelPos,
   };
 }

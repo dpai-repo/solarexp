@@ -1,9 +1,12 @@
 import * as THREE from "three";
-import { createScene, eclToThree, type SceneHandles } from "./scene";
+import { createScene, eclToThree, DWARF_DECOR_KM, type SceneHandles } from "./scene";
 import { SimClock } from "./time";
-import { bodies, facts, position, auToKm } from "./model";
+import { bodies, facts, dwarfs, dwarfById, dwarfPosition, position, auToKm, rawFactsById, factsSource, glossaryBySlug } from "./model";
 import { dateToJD, jdToDate } from "./kepler";
 import { findEvents, type SkyEvent } from "./events";
+import { openGlossary, initGlossary } from "./glossary";
+import { initScaleTools } from "./scaletools";
+import { initQuiz } from "./quiz";
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 const $input = (id: string) => $(id) as HTMLInputElement;
@@ -16,6 +19,7 @@ let earthView = false;
 let followId: string | null = null;
 let selectedId: string | null = null;
 let trueScale = false;
+let dwarfsOn = false;
 // Opt-in diagnostic hook: mirrors camera state into document.title so the
 // Earth-View framing can be verified headlessly (--dump-dom). Gated off by default.
 const DEBUG = new URLSearchParams(location.search).get("debug") === "1";
@@ -31,6 +35,14 @@ function initLabels() {
     el.addEventListener("click", () => selectBody(id));
     labelLayer.appendChild(el);
     labelEls.set(id, el);
+  }
+  for (const d of dwarfs) {
+    const el = document.createElement("button");
+    el.className = "body-label body-label-dwarf";
+    el.textContent = d.shortName;
+    el.addEventListener("click", () => selectBody(d.id));
+    labelLayer.appendChild(el);
+    labelEls.set(d.id, el);
   }
 }
 function updateLabels() {
@@ -64,19 +76,40 @@ function updateLabels() {
 function fmt(n: number, digits = 3): string {
   return n.toLocaleString(undefined, { maximumFractionDigits: digits });
 }
-function selectBody(id: string | null) {
-  selectedId = id;
-  const panel = $("panel");
-  if (!id || id === "sun" || id === "moon") {
-    panel.hidden = true;
-    return;
+
+/** Fact-row label → glossary slug (only where NASA's glossary has the term). */
+const ROW_GLOSSARY: Record<string, string> = {
+  "Mass": "mass",
+  "Density": "density",
+  "Surface gravity": "gravity",
+  "Black-body temp": "temperature",
+  "Moons": "moon",
+  "Semi-major axis": "semimajor-axis",
+  "Orbital period": "revolution",
+  "Orbital eccentricity": "eccentricity",
+  "Orbital inclination": "inclination",
+};
+
+function addFactRow(dl: HTMLDListElement, label: string, value: string) {
+  const dt = document.createElement("dt");
+  const slug = ROW_GLOSSARY[label];
+  if (slug && glossaryBySlug.has(slug)) {
+    const a = document.createElement("button");
+    a.className = "gloss-link";
+    a.textContent = label;
+    a.title = `Glossary: ${glossaryBySlug.get(slug)!.term}`;
+    a.addEventListener("click", () => openGlossary(slug));
+    dt.appendChild(a);
+  } else {
+    dt.textContent = label;
   }
-  const b = bodies.find((x) => x.id === id)!;
-  const f = facts.find((x) => x.id === id)!;
-  $("panel-name").textContent = b.name;
-  $("panel-desc").textContent = f.description;
-  $("panel-facts").innerHTML = "";
-  const rows: [string, string][] = [
+  const dd = document.createElement("dd");
+  dd.textContent = value;
+  dl.append(dt, dd);
+}
+
+function planetFactRows(f: (typeof facts)[number]): [string, string][] {
+  return [
     ["Mass", `${fmt(f.massKg / 1e24, 4)} × 10²⁴ kg`],
     ["Mean radius", `${fmt(f.meanRadiusKm, 1)} km`],
     ["Density", `${fmt(f.densityKgM3, 0)} kg/m³`],
@@ -86,25 +119,87 @@ function selectBody(id: string | null) {
     ["Day length", `${fmt(f.dayLengthHrs, 2)} hrs`],
     ["Obliquity", `${fmt(f.obliquityDeg, 2)}°`],
     ["Moons", `${f.moons}`],
-    ["Semi-major axis", `${fmt(f.semimajorAxisKm / 1e6, 3)} × 10⁶ km (${fmt(f.semimajorAxisKm / 1.495978707e8, 3)} AU)`],
+    ["Semi-major axis", `${fmt(f.semimajorAxisKm / 1e6, 3)} × 10⁶ km (${fmt(f.semimajorAxisKm / auToKm, 3)} AU)`],
     ["Orbital period", `${fmt(f.orbitalPeriodDays, 1)} days`],
     ["Mean orbital velocity", `${fmt(f.meanOrbitalVelocityKms, 2)} km/s`],
     ["Orbital eccentricity", `${fmt(f.orbitEccentricity, 4)}`],
     ["Orbital inclination", `${fmt(f.orbitInclinationDeg, 3)}°`],
   ];
-  for (const [k, val] of rows) {
-    const dt = document.createElement("dt"); dt.textContent = k;
-    const dd = document.createElement("dd"); dd.textContent = val;
-    $("panel-facts").append(dt, dd);
+}
+
+function selectBody(id: string | null) {
+  selectedId = id;
+  const panel = $("panel");
+  if (!id || id === "sun" || id === "moon") {
+    panel.hidden = true;
+    return;
   }
-  $("panel-source").textContent =
-    "Facts: NASA NSSDCA Planetary Fact Sheets (nssdc.gsfc.nasa.gov/planetary/factsheet). Positions: JPL approximate elements (ssd.jpl.nasa.gov/planets/approx_pos.html).";
+  $("panel-facts").innerHTML = "";
+  if (dwarfById.has(id)) {
+    selectDwarf(id);
+  } else {
+    const b = bodies.find((x) => x.id === id)!;
+    const f = facts.find((x) => x.id === id)!;
+    $("panel-name").textContent = b.name;
+    $("panel-desc").textContent = f.description;
+    for (const [k, val] of planetFactRows(f)) addFactRow($("panel-facts"), k, val);
+    $("panel-source").textContent =
+      `Facts: ${factsSource.citation}. Positions: JPL approximate elements (ssd.jpl.nasa.gov/planets/approx_pos.html).`;
+  }
   panel.hidden = false;
   followId = id;
 }
+
+function selectDwarf(id: string) {
+  const d = dwarfById.get(id)!;
+  $("panel-name").textContent = d.shortName;
+  $("panel-desc").textContent =
+    `Dwarf planet · ${d.orbitClass ?? "orbit class n/a"} · SBDB solution ${d.solnDate} ` +
+    `(orbit ${d.orbitId}, fit arc ${d.fitArc.firstObs} – ${d.fitArc.lastObs}, ${d.fitArc.nObsUsed} observations).`;
+
+  // Physical facts when the NSSDC sheet covers the body (Pluto); orbital
+  // elements from SBDB for all five.
+  const rf = rawFactsById.get(id);
+  if (rf) {
+    const g = (k: string) => rf.fields[k]?.value;
+    const rows: [string, string][] = [];
+    if (g("massKg") != null) rows.push(["Mass", `${fmt(g("massKg") / 1e24, 4)} × 10²⁴ kg`]);
+    if (g("meanRadiusKm") != null) rows.push(["Mean radius", `${fmt(g("meanRadiusKm"), 1)} km`]);
+    if (g("densityKgM3") != null) rows.push(["Density", `${fmt(g("densityKgM3"), 0)} kg/m³`]);
+    if (g("surfaceGravityMs2") != null) rows.push(["Surface gravity", `${fmt(g("surfaceGravityMs2"), 2)} m/s²`]);
+    if (g("escapeVelocityKms") != null) rows.push(["Escape velocity", `${fmt(g("escapeVelocityKms"), 2)} km/s`]);
+    if (g("blackbodyTempK") != null) rows.push(["Black-body temp", `${fmt(g("blackbodyTempK"), 1)} K`]);
+    if (g("dayLengthHrs") != null) rows.push(["Day length", `${fmt(g("dayLengthHrs"), 2)} hrs`]);
+    if (g("obliquityDeg") != null) rows.push(["Obliquity", `${fmt(g("obliquityDeg"), 2)}°`]);
+    if (g("moons") != null) rows.push(["Moons", `${g("moons")}`]);
+    for (const [k, val] of rows) addFactRow($("panel-facts"), k, val);
+  }
+  const e = d.elements;
+  addFactRow($("panel-facts"), "Semi-major axis", `${fmt(e.a.value, 3)} AU (${fmt(e.a.value * auToKm / 1e6, 1)} × 10⁶ km)`);
+  addFactRow($("panel-facts"), "Orbital eccentricity", fmt(e.e.value, 4));
+  addFactRow($("panel-facts"), "Orbital inclination", `${fmt(e.i.value, 3)}°`);
+  addFactRow($("panel-facts"), "Orbital period", `${fmt(e.per.value * 365.25, 0)} days (${fmt(e.per.value, 1)} y)`);
+
+  // Measured-accuracy disclosure (HANDOFF §4.3): numbers come from the gate.
+  const g = d.gate;
+  const mkm = (km: number) => `${(km / 1e6).toFixed(1)} million km`;
+  const acc = document.createElement("p");
+  acc.className = "panel-accuracy";
+  acc.textContent = d.verdict === "gated"
+    ? `Position accuracy: verified against JPL Horizons over ${g.fullWindow} — max deviation ${mkm(g.fullWindowMaxDevKm)}.`
+    : `Position accuracy: verified near the solution epoch (${g.nearEpochWindow}: max ${mkm(g.nearEpochMaxDevKm)}); ` +
+      `over ${g.fullWindow} the osculating elements drift up to ${mkm(g.fullWindowMaxDevKm)} from the ephemeris ` +
+      `(fit arc ${d.fitArc.firstObs}–${d.fitArc.lastObs}) — position is indicative, not ephemeris-grade.`;
+  $("panel-facts").appendChild(acc);
+
+  $("panel-source").textContent =
+    `Orbit: JPL Small-Body Database (ssd-api.jpl.nasa.gov/sbdb.api), ${d.name}, solution ${d.solnDate}. ` +
+    "Rendered at a uniform decorative size — no sourced radii for the dwarf planets in the project data." +
+    (rf ? ` Physical facts: ${factsSource.citation}.` : "");
+}
 function updateLiveReadout() {
   if (!selectedId || selectedId === "sun" || selectedId === "moon") return;
-  const p = position(selectedId, clock.jd);
+  const p = dwarfById.has(selectedId) ? dwarfPosition(selectedId, clock.jd) : position(selectedId, clock.jd);
   const r = Math.hypot(p.x, p.y, p.z);
   $("panel-live").textContent = `Distance from Sun now: ${r.toFixed(3)} AU`;
 }
@@ -132,7 +227,15 @@ function renderEvents(items: SkyEvent[]) {
     .slice(0, 4)
     .map((e) => `<li>${jdToDate(e.jd).toISOString().slice(0, 10)} — ${e.kind}: ${e.detail}</li>`)
     .join("");
-  el.innerHTML = rows ? `<strong>Upcoming sky events</strong><ul>${rows}</ul>` : "";
+  // NASA's glossary has no conjunction/opposition entries (documented in
+  // glossary.json _source.note) — define them inline here.
+  el.innerHTML = rows ? `<strong>Upcoming sky events</strong><ul>${rows}</ul>
+    <details class="events-help"><summary>What do these mean?</summary>
+    <p><strong>Conjunction</strong> — two bodies share (nearly) the same direction in the sky, as seen from Earth.
+    <strong>Opposition</strong> — an outer planet sits opposite the Sun: its closest, brightest approach.
+    <strong>Transit</strong> — a body crosses the face of the Sun as seen from Earth.</p>
+    <p class="events-note">Conjunction and opposition have no NASA glossary entry; these definitions are this app's own.</p>
+    </details>` : "";
 }
 
 // ---- transport ----
@@ -194,6 +297,13 @@ function initToggles() {
     trueScale = !trueScale;
     scene.setTrueScale(trueScale);
     $("btn-truescale").setAttribute("aria-pressed", String(trueScale));
+    // (True scale hides the dwarfs — no sourced radii; the dwarfs toggle keeps
+    // the user's intent and restores visibility when true scale is turned off.)
+  });
+  $("btn-dwarfs").addEventListener("click", () => {
+    dwarfsOn = !dwarfsOn;
+    scene.setDwarfsVisible(dwarfsOn);
+    $("btn-dwarfs").setAttribute("aria-pressed", String(dwarfsOn));
   });
   $("btn-about").addEventListener("click", () => $dialog("about").showModal());
   $("panel-close").addEventListener("click", () => {
@@ -220,8 +330,27 @@ function initAbout() {
     shifts positions by at most ~3,000 km, the same order as the nominal errors above.
     Simulations outside 1800–2050 are refused.</p>
     <h3>Facts</h3>
-    <p>All planet facts come from the <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA NSSDCA
-    Planetary Fact Sheets</a>, stored with per-file source URLs.</p>
+    <p>Planet facts come from the NASA NSSDCA Planetary Fact Sheets, re-sourced from the
+    Zenodo NSSDC time-series archive (<a href="https://zenodo.org/records/${factsSource.conceptDoi.replace("10.5281/zenodo.", "")}">DOI ${factsSource.conceptDoi}</a>,
+    v${factsSource.version}, retrieved ${factsSource.retrieved}), with per-field provenance
+    (NSSDC page date + Wayback URL) in the data files.</p>
+    <h3>Dwarf planets</h3>
+    <p>Orbits are single-epoch osculating elements from the
+    <a href="https://ssd-api.jpl.nasa.gov/sbdb.api">JPL Small-Body Database</a>, propagated with the
+    same Kepler solver as the planets — <em>not</em> the linear-rate Table 1 form. Each body was
+    cross-checked against JPL Horizons (gate in <code>scripts/fetch-dwarfs.mjs</code>):</p>
+    <ul>${dwarfs.map((d) => {
+      const mkm = (km: number) => `${(km / 1e6).toFixed(1)} million km`;
+      return d.verdict === "gated"
+        ? `<li><strong>${d.shortName}</strong> — verified over ${d.gate.fullWindow}: max deviation ${mkm(d.gate.fullWindowMaxDevKm)}.</li>`
+        : `<li><strong>${d.shortName}</strong> — verified near the solution epoch (±10 y: ${mkm(d.gate.nearEpochMaxDevKm)}); ` +
+          `over ${d.gate.fullWindow} the elements drift up to ${mkm(d.gate.fullWindowMaxDevKm)} ` +
+          `(fit arc ${d.fitArc.firstObs}–${d.fitArc.lastObs}) — position indicative, not ephemeris-grade.</li>`;
+    }).join("")}</ul>
+    <p>The sigma-multiple test over 1800–2050 is unachievable for any osculating solution (fit arcs
+    span 26–95 y), so four of five bodies ship as “indicative” with the measured deviations above.
+    Dwarf planets render at a uniform decorative size (no sourced radii in the project data) and are
+    hidden in true-scale mode.</p>
     <h3>Simplifications</h3>
     <ul>
       <li>Body sizes in the default view are <strong>exaggerated and non-linear</strong> so planets are
@@ -324,6 +453,14 @@ function updateBodies() {
     mesh.position.copy(eclToThree(p));
     clamp(mesh, facts.find((x) => x.id === b.id)!.meanRadiusKm, scene.camera.position.distanceTo(mesh.position));
   }
+  // Dwarf planets: same Kepler path (fixed-element form), same min-pixel clamp
+  // in decorative mode; hidden in true-scale mode (no sourced radii).
+  for (const d of dwarfs) {
+    const mesh = scene.dwarfMeshes.get(d.id)!;
+    if (!mesh.visible) continue;
+    mesh.position.copy(eclToThree(dwarfPosition(d.id, jd)));
+    clamp(mesh, DWARF_DECOR_KM, scene.camera.position.distanceTo(mesh.position));
+  }
   // Moon (approximate circular orbit; phase reference arbitrary — disclosed in About)
   const e = position("earth", jd);
   const moonAngle = ((jd - 2451545.0) / MOON_PERIOD_DAYS) * Math.PI * 2;
@@ -385,7 +522,7 @@ function updateCamera() {
     return;
   }
   if (followId) {
-    const mesh = scene.planetMeshes.get(followId);
+    const mesh = scene.planetMeshes.get(followId) ?? scene.dwarfMeshes.get(followId);
     if (mesh) {
       const delta = mesh.position.clone().sub(scene.controls.target);
       scene.camera.position.add(delta);
@@ -402,12 +539,20 @@ async function boot() {
   initTransport();
   initToggles();
   initAbout();
+  initGlossary();
+  initScaleTools();
+  initQuiz();
 
   // Shareable deep links: ?view=earth opens Earth view, &scale=true enables
-  // true scale (also used for headless screenshot verification).
+  // true scale, &dwarfs=true shows dwarf planets (also used for headless
+  // screenshot verification).
   const qs = new URLSearchParams(location.search);
   if (qs.get("view") === "earth") $("btn-earthview").click();
   if (qs.get("scale") === "true") $("btn-truescale").click();
+  if (qs.get("dwarfs") === "true") $("btn-dwarfs").click();
+  // ?dialog=<glossary|scale|quiz> opens the matching dialog (headless checks).
+  const dlg = qs.get("dialog");
+  if (dlg && /^(glossary|scale|quiz)$/.test(dlg)) $(`btn-${dlg}`)?.click();
 
   canvas.addEventListener("pointerdown", (ev) => {
     if (ev.pointerType === "mouse" && ev.button !== 0) return;

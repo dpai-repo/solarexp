@@ -7,6 +7,7 @@
  *  - facts.json fields without per-field provenance (pageDate + waybackUrl)
  *  - glossary terms without NASA sourceUrl / empty definitions
  *  - dwarf planets without gate measurements or with verdict "drop"
+ *  - quiz-bank items without a valid NASA glossary citation
  */
 import { readFileSync } from "node:fs";
 
@@ -92,6 +93,24 @@ for (const b of dwarfs.bodies ?? []) {
   }
   if (!b.fitArc?.firstObs || !b.fitArc?.lastObs) fail(`dwarf-planets.json ${b.id}: fitArc missing`);
 }
+
+// --- quiz-bank.json (curated conceptual bank; NASA citations required) ----------
+const bank = JSON.parse(readFileSync(new URL("../src/data/quiz-bank.json", import.meta.url)));
+if (!bank._source?.glossarySource) fail("quiz-bank.json: missing _source.glossarySource");
+if (!bank._source?.retrieved) fail("quiz-bank.json: missing _source.retrieved");
+const bankIds = new Set();
+for (const it of bank.items ?? []) {
+  if (!it.id || bankIds.has(it.id)) fail(`quiz-bank.json: duplicate/empty id ${it.id}`);
+  bankIds.add(it.id);
+  if (!it.question || it.question.length < 10) fail(`quiz-bank ${it.id}: question too short`);
+  if (!Array.isArray(it.choices) || it.choices.length !== 4) fail(`quiz-bank ${it.id}: need exactly 4 choices`);
+  if (!(it.answer >= 0 && it.answer <= 3)) fail(`quiz-bank ${it.id}: answer index out of range`);
+  if (!it.explain) fail(`quiz-bank ${it.id}: missing explanation`);
+  const m = /^https:\/\/science\.nasa\.gov\/universe\/glossary\/#([a-z-]+)$/.exec(it.sourceUrl ?? "");
+  if (!m) fail(`quiz-bank ${it.id}: sourceUrl not a NASA glossary anchor (${it.sourceUrl})`);
+  else if (!seenSlugs.has(m[1])) fail(`quiz-bank ${it.id}: cited glossary slug "${m[1]}" does not exist`);
+}
+if ((bank.items ?? []).length < 8) fail("quiz-bank.json: fewer than 8 curated items");
 
 if (errors) { console.error(`${errors} problem(s) found`); process.exit(1); }
 console.log("check-data: OK");
