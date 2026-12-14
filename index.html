@@ -17,16 +17,29 @@
         <button id="btn-earthview" class="toggle" aria-pressed="false" title="Pin camera to Earth">Earth view</button>
         <button id="btn-truescale" class="toggle" aria-pressed="false" title="Show bodies at true size relative to orbit distances">True scale</button>
         <button id="btn-dwarfs" class="toggle" aria-pressed="false" title="Show the five dwarf planets (positions indicative — see About)">Dwarf planets</button>
-        <button id="btn-scale" class="toggle" title="2D size comparison and distance ladder">Scale</button>
-        <button id="btn-quiz" class="toggle" title="Solar system quiz">Quiz</button>
-        <button id="btn-glossary" class="toggle" title="NASA science glossary">Glossary</button>
-        <button id="btn-about" class="toggle" title="About this model">About</button>
+        <button id="btn-table" class="toggle" aria-expanded="false" aria-controls="data-table" title="Accessible data table of positions">Table</button>
+        <button id="btn-scale" class="toggle" aria-haspopup="dialog" title="2D size comparison and distance ladder">Scale</button>
+        <button id="btn-quiz" class="toggle" aria-haspopup="dialog" title="Solar system quiz">Quiz</button>
+        <button id="btn-glossary" class="toggle" aria-haspopup="dialog" title="NASA science glossary">Glossary</button>
+        <button id="btn-about" class="toggle" aria-haspopup="dialog" title="About this model">About</button>
       </div>
     </header>
 
     <div id="labels" aria-hidden="true"></div>
 
-    <div id="events" role="status" aria-live="polite"></div>
+    <div id="events" aria-label="Upcoming sky events"></div>
+
+    <section id="data-table" hidden aria-label="Positions data table">
+      <table>
+        <caption id="data-table-caption">Heliocentric distance at the current simulation date</caption>
+        <thead>
+          <tr><th scope="col">Body</th><th scope="col">Distance from Sun (AU)</th><th scope="col">Orbital period</th></tr>
+        </thead>
+        <tbody id="data-table-body"></tbody>
+      </table>
+    </section>
+
+    <div id="scene-desc" class="visually-hidden" role="status" aria-live="polite"></div>
 
     <footer id="transport">
       <div class="transport-row">
@@ -44,7 +57,7 @@
         </select>
         <button id="btn-now" title="Jump to now">Now</button>
       </div>
-      <div id="range-warning" hidden>Selected date is outside the model's valid range (1800–2050).</div>
+      <div id="range-warning" role="alert" hidden>Selected date is outside the model's valid range (1800–2050).</div>
     </footer>
 
     <aside id="panel" hidden aria-label="Planet information">
@@ -56,26 +69,26 @@
       <p class="panel-source" id="panel-source"></p>
     </aside>
 
-    <dialog id="about">
-      <h2>About this model</h2>
+    <dialog id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About this model</h2>
       <div id="about-body"></div>
       <form method="dialog"><button>Close</button></form>
     </dialog>
 
-    <dialog id="glossary" class="wide-dialog">
-      <h2>Glossary <span class="dialog-source">NASA Science glossary · per-term source links</span></h2>
+    <dialog id="glossary" class="wide-dialog" aria-labelledby="glossary-title">
+      <h2 id="glossary-title">Glossary <span class="dialog-source">NASA Science glossary · per-term source links</span></h2>
       <div id="glossary-body"></div>
       <form method="dialog"><button>Close</button></form>
     </dialog>
 
-    <dialog id="scale" class="wide-dialog">
-      <h2>Scale tools <span class="dialog-source">2D comparison · numbers from the project's cited data</span></h2>
+    <dialog id="scale" class="wide-dialog" aria-labelledby="scale-title">
+      <h2 id="scale-title">Scale tools <span class="dialog-source">2D comparison · numbers from the project's cited data</span></h2>
       <div id="scale-body"></div>
       <form method="dialog"><button>Close</button></form>
     </dialog>
 
-    <dialog id="quiz" class="wide-dialog">
-      <h2>Quiz</h2>
+    <dialog id="quiz" class="wide-dialog" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Quiz</h2>
       <div id="quiz-body"></div>
       <form method="dialog"><button>Close</button></form>
     </dialog>

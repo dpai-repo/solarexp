@@ -31,6 +31,10 @@ function initLabels() {
   for (const id of ["sun", ...bodies.map((b) => b.id), "moon"]) {
     const el = document.createElement("button");
     el.className = "body-label";
+    // The label layer is aria-hidden (the scene is decorative for AT; the data
+    // table is the accessible fallback), so keep the buttons out of the tab
+    // order too — mouse clicks still work.
+    el.tabIndex = -1;
     el.textContent = id === "sun" ? "Sun" : id === "moon" ? "Moon" : bodies.find((b) => b.id === id)!.name;
     el.addEventListener("click", () => selectBody(id));
     labelLayer.appendChild(el);
@@ -39,6 +43,7 @@ function initLabels() {
   for (const d of dwarfs) {
     const el = document.createElement("button");
     el.className = "body-label body-label-dwarf";
+    el.tabIndex = -1;
     el.textContent = d.shortName;
     el.addEventListener("click", () => selectBody(d.id));
     labelLayer.appendChild(el);
@@ -178,7 +183,7 @@ function selectDwarf(id: string) {
   addFactRow($("panel-facts"), "Semi-major axis", `${fmt(e.a.value, 3)} AU (${fmt(e.a.value * auToKm / 1e6, 1)} × 10⁶ km)`);
   addFactRow($("panel-facts"), "Orbital eccentricity", fmt(e.e.value, 4));
   addFactRow($("panel-facts"), "Orbital inclination", `${fmt(e.i.value, 3)}°`);
-  addFactRow($("panel-facts"), "Orbital period", `${fmt(e.per.value * 365.25, 0)} days (${fmt(e.per.value, 1)} y)`);
+  addFactRow($("panel-facts"), "Orbital period", `${fmt(e.per.value, 0)} days (${fmt(e.per.value / 365.25, 1)} y)`);
 
   // Measured-accuracy disclosure (HANDOFF §4.3): numbers come from the gate.
   const g = d.gate;
@@ -255,6 +260,7 @@ function initTransport() {
     } else {
       $("range-warning").hidden = true;
     }
+    updateSceneDesc();
   });
   $("btn-play").addEventListener("click", () => {
     clock.playing = !clock.playing;
@@ -267,11 +273,20 @@ function initTransport() {
     clock.setJD(dateToJD(new Date()));
     $("range-warning").hidden = true;
     syncDateInput();
+    updateSceneDesc();
+  });
+  $("btn-table").addEventListener("click", () => {
+    const sec = $("data-table");
+    sec.hidden = !sec.hidden;
+    $("btn-table").setAttribute("aria-expanded", String(!sec.hidden));
+    tableDay = -1;
+    updateDataTable();
   });
 }
 function step(days: number) {
   clock.setJD(clock.jd + days);
   syncDateInput();
+  updateSceneDesc();
 }
 
 // ---- toggles ----
@@ -304,12 +319,75 @@ function initToggles() {
     dwarfsOn = !dwarfsOn;
     scene.setDwarfsVisible(dwarfsOn);
     $("btn-dwarfs").setAttribute("aria-pressed", String(dwarfsOn));
+    updateSceneDesc();
   });
   $("btn-about").addEventListener("click", () => $dialog("about").showModal());
   $("panel-close").addEventListener("click", () => {
     $("panel").hidden = true;
     followId = null;
     selectedId = null;
+  });
+}
+
+// ---- accessibility (Round 1c) ----
+
+/** Screen-reader scene description; refreshed on date changes, not per frame. */
+function updateSceneDesc() {
+  const d = clock.now().toISOString().slice(0, 10);
+  const next = eventsCache?.items.find((e) => e.jd - clock.jd > 0.2);
+  $("scene-desc").textContent =
+    `3D scene: the Sun, 8 planets, the Moon` + (dwarfsOn ? " and 5 dwarf planets" : "") +
+    `. Simulation date ${d}.` +
+    (next ? ` Next sky event: ${jdToDate(next.jd).toISOString().slice(0, 10)}, ${next.kind}: ${next.detail}.` : "");
+}
+
+/** Accessible data-table fallback for the 3D scene (positions). */
+let tableDay = -1;
+function updateDataTable() {
+  const sec = $("data-table");
+  if (sec.hidden) return;
+  const day = Math.floor(clock.jd);
+  if (day === tableDay) return;
+  tableDay = day;
+  const tbody = $("data-table-body");
+  tbody.innerHTML = "";
+  const rows: [string, number, string][] = [];
+  for (const b of bodies) {
+    const p = position(b.id, clock.jd);
+    rows.push([b.name, Math.hypot(p.x, p.y, p.z),
+      `${fmt(facts.find((f) => f.id === b.id)!.orbitalPeriodDays, 0)} days`]);
+  }
+  if (dwarfsOn) {
+    for (const d of dwarfs) {
+      const p = dwarfPosition(d.id, clock.jd);
+      rows.push([`${d.shortName} (dwarf planet)`, Math.hypot(p.x, p.y, p.z),
+        `${fmt(d.elements.per.value, 0)} days`]);
+    }
+  }
+  for (const [name, au, per] of rows) {
+    const tr = document.createElement("tr");
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = name;
+    const td1 = document.createElement("td");
+    td1.textContent = au.toFixed(3);
+    const td2 = document.createElement("td");
+    td2.textContent = per;
+    tr.append(th, td1, td2);
+    tbody.appendChild(tr);
+  }
+}
+
+/** Arrow-key time stepping + Space for play/pause (outside form controls). */
+function initKeyboard() {
+  window.addEventListener("keydown", (ev) => {
+    const t = ev.target as HTMLElement | null;
+    const tag = t?.tagName;
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || tag === "BUTTON" || t?.isContentEditable) return;
+    if (document.querySelector("dialog[open]")) return;
+    if (ev.key === "ArrowLeft") { step(-1); ev.preventDefault(); }
+    else if (ev.key === "ArrowRight") { step(1); ev.preventDefault(); }
+    else if (ev.key === " ") { $("btn-play").click(); ev.preventDefault(); }
   });
 }
 
@@ -542,6 +620,9 @@ async function boot() {
   initGlossary();
   initScaleTools();
   initQuiz();
+  initKeyboard();
+  updateEvents();
+  updateSceneDesc();
 
   // Shareable deep links: ?view=earth opens Earth view, &scale=true enables
   // true scale, &dwarfs=true shows dwarf planets (also used for headless
@@ -550,6 +631,7 @@ async function boot() {
   if (qs.get("view") === "earth") $("btn-earthview").click();
   if (qs.get("scale") === "true") $("btn-truescale").click();
   if (qs.get("dwarfs") === "true") $("btn-dwarfs").click();
+  if (qs.get("table") === "true") $("btn-table").click();
   // ?dialog=<glossary|scale|quiz> opens the matching dialog (headless checks).
   const dlg = qs.get("dialog");
   if (dlg && /^(glossary|scale|quiz)$/.test(dlg)) $(`btn-${dlg}`)?.click();
@@ -572,6 +654,7 @@ async function boot() {
     scene.controls.update();
     updateLabels();
     updateLiveReadout();
+    updateDataTable();
     eventTimer += dt;
     if (eventTimer > 2) { eventTimer = 0; updateEvents(); }
     scene.render();
