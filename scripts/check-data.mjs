@@ -4,19 +4,30 @@
  *  - missing _source.url / retrieved in any data file
  *  - facts missing for any body present in elements.json
  *  - element values outside plausible ranges (typo guard)
+ *  - facts.json fields without per-field provenance (pageDate + waybackUrl)
+ *  - glossary terms without NASA sourceUrl / empty definitions
+ *  - dwarf planets without gate measurements or with verdict "drop"
  */
 import { readFileSync } from "node:fs";
 
 const el = JSON.parse(readFileSync(new URL("../src/data/elements.json", import.meta.url)));
 const facts = JSON.parse(readFileSync(new URL("../src/data/facts.json", import.meta.url)));
+const glossary = JSON.parse(readFileSync(new URL("../src/data/glossary.json", import.meta.url)));
+const dwarfs = JSON.parse(readFileSync(new URL("../src/data/dwarf-planets.json", import.meta.url)));
 
 let errors = 0;
 const fail = (msg) => { console.error("ERROR:", msg); errors++; };
 
-for (const [name, data] of [["elements.json", el], ["facts.json", facts]]) {
+for (const [name, data] of [["elements.json", el], ["facts.json", facts],
+  ["glossary.json", glossary], ["dwarf-planets.json", dwarfs]]) {
   if (!data._source?.url) fail(`${name}: missing _source.url`);
   if (!data._source?.retrieved) fail(`${name}: missing _source.retrieved`);
 }
+
+// facts.json must be Zenodo-derived with a pinned version + checksum.
+if (!facts._source?.conceptDoi) fail("facts.json: missing _source.conceptDoi");
+if (!facts._source?.version) fail("facts.json: missing _source.version");
+if (!facts._source?.md5) fail("facts.json: missing _source.md5");
 
 const elIds = new Set(el.bodies.map((b) => b.id));
 const factIds = new Set(facts.bodies.map((b) => b.id));
@@ -34,10 +45,52 @@ for (const b of el.bodies) {
 const FACT_FIELDS = ["massKg", "meanRadiusKm", "densityKgM3", "surfaceGravityMs2", "escapeVelocityKms",
   "blackbodyTempK", "rotationPeriodHrs", "dayLengthHrs", "obliquityDeg", "moons",
   "semimajorAxisKm", "orbitalPeriodDays", "meanOrbitalVelocityKms", "orbitEccentricity", "orbitInclinationDeg"];
-for (const f of facts.bodies) {
-  for (const k of FACT_FIELDS) {
-    if (typeof f[k] !== "number") fail(`facts.json ${f.id}: missing ${k}`);
+for (const b of facts.bodies) {
+  // Planets (bodies with a description) must carry every mapped field.
+  if (b.description) {
+    for (const k of FACT_FIELDS) if (!b.fields?.[k]) fail(`facts.json ${b.id}: missing ${k}`);
   }
+  // Every emitted field, partial sheets included, needs value + provenance.
+  for (const [k, f] of Object.entries(b.fields ?? {})) {
+    if (typeof f.value !== "number") fail(`facts.json ${b.id}.${k}: value not a number`);
+    if (!f.pageDate) fail(`facts.json ${b.id}.${k}: missing pageDate`);
+    if (!f.waybackUrl) fail(`facts.json ${b.id}.${k}: missing waybackUrl`);
+  }
+}
+
+// --- glossary.json ------------------------------------------------------------
+if (!glossary._source?.license) fail("glossary.json: missing _source.license");
+if (!glossary._source?.note) fail("glossary.json: missing _source.note");
+const seenSlugs = new Set();
+for (const t of glossary.terms ?? []) {
+  if (!t.slug || seenSlugs.has(t.slug)) fail(`glossary.json: duplicate/empty slug ${t.slug}`);
+  seenSlugs.add(t.slug);
+  if (!t.term) fail(`glossary.json ${t.slug}: missing term`);
+  if (!t.definition || t.definition.length < 20) fail(`glossary.json ${t.slug}: definition too short`);
+  if (!t.sourceUrl?.startsWith("https://science.nasa.gov/")) fail(`glossary.json ${t.slug}: sourceUrl not NASA`);
+  if (!t.retrieved) fail(`glossary.json ${t.slug}: missing retrieved`);
+}
+if ((glossary.terms ?? []).length < 40) fail("glossary.json: fewer than 40 terms");
+
+// --- dwarf-planets.json ----------------------------------------------------------
+if (!dwarfs._source?.note) fail("dwarf-planets.json: missing _source.note");
+const DWARF_IDS = ["pluto", "ceres", "haumea", "makemake", "eris"];
+const dwarfIds = new Set((dwarfs.bodies ?? []).map((b) => b.id));
+for (const id of DWARF_IDS) if (!dwarfIds.has(id)) fail(`dwarf-planets.json: missing body ${id}`);
+for (const b of dwarfs.bodies ?? []) {
+  if (!["gated", "indicative"].includes(b.verdict)) fail(`dwarf-planets.json ${b.id}: bad verdict ${b.verdict} (drop must not ship)`);
+  const k = b.keplerElements;
+  if (!k) { fail(`dwarf-planets.json ${b.id}: missing keplerElements`); continue; }
+  for (const f of ["a", "e", "i", "L", "LRate", "longPeri", "longNode"]) {
+    if (typeof k[f] !== "number") fail(`dwarf-planets.json ${b.id}: keplerElements.${f} not a number`);
+  }
+  if (!(k.a > 0) || !(k.e >= 0 && k.e < 1)) fail(`dwarf-planets.json ${b.id}: elements out of range`);
+  if (!(k.LRate > 0)) fail(`dwarf-planets.json ${b.id}: LRate must be positive`);
+  const g = b.gate;
+  if (!g || typeof g.fullWindowMaxDevKm !== "number" || typeof g.epochQualityMaxDevKm !== "number") {
+    fail(`dwarf-planets.json ${b.id}: gate measurements missing`);
+  }
+  if (!b.fitArc?.firstObs || !b.fitArc?.lastObs) fail(`dwarf-planets.json ${b.id}: fitArc missing`);
 }
 
 if (errors) { console.error(`${errors} problem(s) found`); process.exit(1); }

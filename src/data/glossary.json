@@ -1,0 +1,459 @@
+{
+  "_source": {
+    "name": "NASA Science glossary",
+    "url": "https://science.nasa.gov/universe/glossary/",
+    "retrieved": "2026-12-14",
+    "license": "U.S. Government work, public domain (science.nasa.gov)",
+    "note": "Solar-system-relevant subset selected editorially; definitions extracted verbatim. NASA lacks conjunction/opposition/obliquity entries; ESA page is a JS shell and no JAXA glossary could be verified (2026-12-14), so no supplements shipped — the app defines conjunction/opposition inline in its events panel."
+  },
+  "terms": [
+    {
+      "slug": "astronomical-unit",
+      "term": "astronomical unit (au or AU)",
+      "letter": "a",
+      "definition": "A unit of length approximating the average distance from Earth to the Sun and formally defined as 149,597,870.7 km (92,955,807.3 miles). It is commonly used to describe distances within our own and other planetary systems.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#astronomical-unit",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "orbit",
+      "term": "orbit",
+      "letter": "n",
+      "definition": "• The regularly repeated elliptical course of a celestial object or spacecraft about a star, planet, or moon; a complete circuit around an orbited body; or the state of being in or moving in an orbit.\n\n• The path of an electron around an atomic nucleus.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#orbit",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "ellipse",
+      "term": "ellipse",
+      "letter": "e",
+      "definition": "A curve on a plane surrounding two focal points, such that the sum of the distances from both of these points is constant for all points on the curve. A circle is a special type of ellipse where both focal points are located in the same spot. The orbits of the planets are non-circular ellipses, a fact first recognized by German astronomer Johannes Kepler (1571-1630) through analysis of careful observations of Mars collected by the Danish astronomer Tycho Brahe (1546-1601).",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#ellipse",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "eccentricity",
+      "term": "eccentricity (e)",
+      "letter": "e",
+      "definition": "The amount by which an elliptical orbit deviates from a perfect circle, which has an eccentricity of 0. Elliptical orbits have values between 0 and 1, parabolic orbits have a value of exactly 1, and hyperbolic orbits have values exceeding 1. Eccentricity is the ratio of the distance between the focus points and the major axis of the ellipse. Equivalently, the eccentricity is (ra– rp) / (ra+rp), where ra is the apoapsis distance and rp is the periapsis distance.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#eccentricity",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "inclination",
+      "term": "inclination",
+      "letter": "h",
+      "definition": "• The angle between the orbital plane of a planet, comet, or other body, and the ecliptic.\n\n• The angle between the orbital plane of a moon or satellite and the equatorial plane of its primary; the Moon's orbit is inclined 5.16° to Earth's equator.\n\n• For orbiting systems beyond the solar system, such as those hosting exoplanets or multiple stars, the angle of the orbital plane relative to the plane of the sky, that is, a plane perpendicular to the line of sight from Earth, with 0° being face on and 90° being edge on.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#inclination",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "semimajor-axis",
+      "term": "semimajor axis",
+      "letter": "n",
+      "definition": "One half of the longer (major) axis of an ellipse, a line from one side of the ellipse to the other passing through both foci. The semimajor axis of a planetary orbit is also the average distance from the planet to its star. The minimum (periapsis) and maximum (apoapsis) distances of the orbit can be calculated from the semimajor axis and its eccentricity (e):\n\n• Min. = a × (1 – e)\n\n• Max. = a × (1 + e)",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#semimajor-axis",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "periapsis",
+      "term": "periapsis",
+      "letter": "n",
+      "definition": "The closest point in the path of an orbiting body; its opposite is apoapsis. The concept has special names in commonly used systems:\n\n• periastron, for a body orbiting a star\n\n• perigee, for a body orbiting Earth\n\n• perijove, for a body orbiting Jupiter\n\n• perihelion, of a body orbiting the Sun",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#periapsis",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "apoapsis",
+      "term": "apoapsis [ap-oh-AP-sis]",
+      "letter": "a",
+      "definition": "The farthest point in the path of an orbiting body; its opposite is periapsis. The concept has special names in commonly used systems:\n\n• apastron, for a body orbiting a star\n\n• apogee, for a body orbiting Earth\n\n• apojove, for a body orbiting Jupiter\n\n• aphelion, for a body orbiting the Sun\n\n• apolune, for a body orbiting the Moon",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#apoapsis",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "ecliptic",
+      "term": "ecliptic",
+      "letter": "e",
+      "definition": "A great circle on the celestial sphere representing the Sun's apparent path during a year (so called because eclipses of the Sun or Moon can occur only when the Moon is close to this path). It is also the plane of Earth's orbit around the Sun.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#ecliptic",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "revolution",
+      "term": "revolution",
+      "letter": "n",
+      "definition": "The movement of an object in a circular or elliptical course around another or about an axis or center, or a single orbit of one object around another or about an axis or center.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#revolution",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "rotation",
+      "term": "rotation",
+      "letter": "n",
+      "definition": "The action of rotating around an axis or center, the spin n of a celestial body on its own axis.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#rotation",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "retrograde",
+      "term": "retrograde",
+      "letter": "n",
+      "definition": "The actual or apparent motion of a body in a direction opposite to that of the (direct) motions of most members of the solar system or of other astronomical systems with a preferred direction of motion. Retrograde motion in the solar system is clockwise when viewed from the north pole of the ecliptic.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#retrograde",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "resonance",
+      "term": "resonance",
+      "letter": "n",
+      "definition": "A relationship in which the orbital period of one body is related to that of another by a whole-number fraction, such as 1/2, 2/3, or 3/5. The dwarf planet Pluto has a 2:3 mean motion resonance with Neptune such that for every two orbits of Pluto, Neptune orbits three times. Jupiter's moons Io, Europa, and Ganymede share a triple resonance of 4:2:1, meaning that Io orbits four times for every two orbits of Europa and each orbit of Ganymede.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#resonance",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "angular-momentum",
+      "term": "angular momentum",
+      "letter": "a",
+      "definition": "A property of a mass or system of masses turning about some fixed point, for example, a planet in orbit around a star. It is defined as the body's mass multiplied by its velocity and its distance from the center of motion. In a closed system, it is a conserved quantity in physics, which means it remains constant. For example, a planet in an eccentric orbit constantly changes the distance from its star. Since the planet's mass is constant, its velocity must change too — faster at perihelion, slower at aphelion — so that its angular momentum remains the same at every point in the orbit. The conservation of angular momentum explains Kepler's second law of planetary motion.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#angular-momentum",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "degree",
+      "term": "degree",
+      "letter": "d",
+      "definition": "An angular measure devised so there are 360° in a circle. From Earth, the Sun and Moon both appear to be about 0.5° across. One degree equals 60 arcminutes. 2. A unit in the Celsius and Fahrenheit temperature scales.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#degree",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "arcminute",
+      "term": "arcminute",
+      "letter": "a",
+      "definition": "An angular measurement equal to 1/60th of a degree. It is approximately the smallest angle discernible to the unaided human eye. As viewed from Earth, both the Sun and the Moon appear about 30 arcminutes across.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#arcminute",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "arcsecond",
+      "term": "arcsecond",
+      "letter": "a",
+      "definition": "An angular measurement equal to 1/3,600th of a degree or 1/60th of an arcminute. This is about the apparent thickness of a U.S. dime coin viewed from a distance of about 913 feet (278 meters).",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#arcsecond",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "season",
+      "term": "season",
+      "letter": "n",
+      "definition": "A periodic change in weather conditions on a planet caused by the tilt of its rotational axis and its orbit around the Sun. Earth has four seasons in one year. Mars has similar seasons, but they last about seven months since its year is approximately two Earth years. Jupiter's seasons last three Earth years and Saturn's last about seven Earth years.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#season",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "year",
+      "term": "year",
+      "letter": "n",
+      "definition": "The length of time a planet takes to orbit its star or sun. Citations of this term are often compared to Earth's year or hours for easier comparison. For example, Mercury's year is 88 Earth days and Jupiter's year is 11.86 Earth years.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#year",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "star",
+      "term": "star",
+      "letter": "n",
+      "definition": "A huge, incandescent ball of gas held together by gravity — like our Sun — that shines because of energy produced in its core by nuclear fusion. Despite their names, neutron stars and white dwarfs are stellar remnants rather than true stars because they no longer generate energy in their centers.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#star",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "planet",
+      "term": "planet",
+      "letter": "n",
+      "definition": "An object that orbits a star. Although smaller than stars, planets are relatively large and shine only by reflected light. Planets are mostly made up of rock or gas surrounding a small, solid core. In our solar system, the inner planets (Mercury, Venus, Earth, and Mars) are the rocky objects, and the outer planets (Jupiter, Saturn, Uranus, and Neptune) are the gaseous ones. Planets beyond our solar system are also called exoplanets.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#planet",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "dwarf-planet",
+      "term": "dwarf planet",
+      "letter": "d",
+      "definition": "A celestial body within the solar system that is like a planet in that it orbits the Sun directly (it is not a moon) and has enough mass to have a spherical or nearly spherical shape. Unlike a planet, however, a dwarf planet is not massive enough to clear its orbital path of similar-sized objects. Dwarf planets include Ceres, Pluto, Eris, Makemake, and Haumea.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#dwarf-planet",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "satellite",
+      "term": "satellite",
+      "letter": "n",
+      "definition": "A body, either natural or artificial, that revolves around a larger body. The Moon is a natural satellite orbiting Earth, while the International Space Station is an artificial one.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#satellite",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "moon",
+      "term": "moon",
+      "letter": "h",
+      "definition": "A large body orbiting a planet. On Earth's only moon, scientists have not detected life, water, or oxygen on this heavily cratered body. The Moon orbits our planet in about 28 days.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#moon",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "asteroid",
+      "term": "asteroid",
+      "letter": "a",
+      "definition": "A rocky object larger than 3.3 feet (1 meter) and smaller than a planet that orbits a star; also called minor planets. Most asteroids in our solar system orbit the Sun between Mars and Jupiter in a region called the main asteroid belt. The largest asteroid, Ceres, has a diameter of 966 kilometers (600 miles) and is additionally classified as a dwarf planet.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#asteroid",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "comet",
+      "term": "comet",
+      "letter": "c",
+      "definition": "A small ice-rich body, typically less than about 12 miles (20 kilometers) across, that travels around the Sun, often in highly eccentric orbits. The solid body is also called the comet's nucleus. It is composed of frozen gases — including water ice, carbon dioxide, carbon monoxide, methane, and ammonia — mixed with dust and organic molecules. When a comet nears the Sun, it warms up, and ice on the surface converts to gas, forming jets that carry ice and dust into space. This material surrounds the comet with a vast atmosphere, called a coma, typically up to 50,000 miles (80,000 kilometers) across. Ultraviolet sunlight breaks up water molecules released by the comet, and this forms a vast, thin neutral hydrogen cloud visible only in ultraviolet light that may span 62 million miles (100 million kilometers). Radiation pressure from sunlight pushes dust grains averaging a micrometer across — about the size of particles in smoke — out of the coma. They sweep back into a gently curved dust tail that glows by reflecting sunlight and may extend tens of millions of kilometers; it is the most visually striking phenomenon associated with comets. Additionally, the solar wind acts on charged ions broken off of molecules by ultraviolet sunlight, sweeping them into a straight, narrow, bluish, and visually faint gas tail (also called an ion or plasma tail) that shines by fluorescence. Comets also emit X-rays as they interact with the solar wind, a phenomenon first detected in 1996 by the German-led ROSAT mission.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#comet",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "planetesimal",
+      "term": "planetesimal",
+      "letter": "n",
+      "definition": "A solid object arising from the accretion of other orbiting objects composed of rocks, dust, and ices via gravitational forces. Planetesimals correspond to objects larger than approximately 1 kilometer (0.6 miles) in circumstellar disks like the one from which the solar system's planets formed, and they are regarded as the building blocks of planets.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#planetesimal",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "trojan-asteroid",
+      "term": "trojan asteroid",
+      "letter": "n",
+      "definition": "These asteroids orbit at the same distance from the Sun as Jupiter, both leading and following Jupiter's orbit. They are airless rocks that failed to adhere to one another to become larger bodies as the solar system was forming 4.6 billion years ago. These are not part of the main asteroid belt, which orbits the Sun between Mars and Jupiter.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#trojan-asteroid",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "solar-system",
+      "term": "solar system",
+      "letter": "n",
+      "definition": "The Sun and its surrounding matter, including asteroids, comets, planets, and moons, held together by the Sun's gravitational influence. Other stars that are known to have planets orbiting them are referred to as other solar systems or planetary systems.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#solar-system",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "mass",
+      "term": "mass",
+      "letter": "h",
+      "definition": "The quantity of matter an object contains, as measured by its acceleration under a given force or by the force exerted on it by a gravitational field.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#mass",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "density",
+      "term": "density",
+      "letter": "d",
+      "definition": "The ratio of an object's mass to its volume. For example, water has a density of one gram of mass for every milliliter (cubic centimeter) of volume. The density of lead is 11 times greater.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#density",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "gravity",
+      "term": "gravity",
+      "letter": "e",
+      "definition": "The universal force of attraction between all bodies of matter. The more massive the object, the stronger its gravitational attraction. The gravitational force between objects diminishes with the inverse square of the distance between them, so if their distance is doubled, the force weakens to one-fourth its original strength. Gravity is the weakest of the four fundamental forces in nature.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#gravity",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "magnitude",
+      "term": "magnitude",
+      "letter": "h",
+      "definition": "The degree of brightness of a celestial body designated on a numerical scale, on which the brightest star has magnitude -1.4 and the faintest star visible without a telescope is of magnitude 6. A decrease of one magnitude represents an increase in apparent brightness by a factor of 2.512; also called apparent magnitude.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#magnitude",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "phase",
+      "term": "phase",
+      "letter": "n",
+      "definition": "Regularly occurring changes in the appearance of the Moon or a planet. Phases of the Moon include new, full, crescent, first quarter, gibbous, and third quarter.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#phase",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "terminator",
+      "term": "terminator",
+      "letter": "n",
+      "definition": "The boundary between the day and night sides of a planet, moon, or other planetary object; also called the \"twilight zone.\" On an object with no atmosphere, the terminator appears as a sharp line between light and dark. On an object with atmosphere, which scatters light, the terminator can appear broader and less distinct, grading from light to dark. On planets that rotate relative to their star, the terminator moves over the course of the day. But on a planet that is tidally locked, the terminator remains stationary.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#terminator",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "tidally-locked",
+      "term": "tidally locked (or tidal locking)",
+      "letter": "n",
+      "definition": "An effect caused by the gravitational interactions between an orbiting celestial object and the object it orbits, causing the same side of the orbiting object (usually an exoplanet) to face the host star. The gravitational interactions slow the objects' rotations (or spins) over many millions of years.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#tidally-locked",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "synchronous-rotation",
+      "term": "synchronous rotation",
+      "letter": "n",
+      "definition": "Said of a satellite if the period of its rotation about its axis is the same as the period of its orbit around its primary. This implies that the satellite always keeps the same hemisphere facing its primary (like the Moon). It also implies that one hemisphere (the leading hemisphere) always faces in the direction of the satellite's motion while the other (trailing) one always faces backward.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#synchronous-rotation",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "tidal-heating",
+      "term": "tidal heating",
+      "letter": "n",
+      "definition": "A phenomenon in which a planet or moon experiences internal heating as a result of being physically distorted (e.g., stretched, compressed, or flexed) by a continuous change in gravitational pull. The heating is a result of internal friction that occurs as the object changes shape. An object in an eccentric (non-circular) orbit will experience tidal heating as the changing distance between it and its parent body (the star or planet it is orbiting) causes a change in the gravitational pull between the two objects.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#tidal-heating",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "atmosphere",
+      "term": "atmosphere",
+      "letter": "a",
+      "definition": "The envelope of gases surrounding a planet, moon, or star.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#atmosphere",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "planetary-ring",
+      "term": "planetary ring (ringed planet, ring system)",
+      "letter": "n",
+      "definition": "A disk or ring orbiting an astronomical object that is composed of solid material such as dust and moonlets, and is a common component of satellite systems around giant planets.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#planetary-ring",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "snow-line",
+      "term": "snow line (ice line, frost line)",
+      "letter": "n",
+      "definition": "The distance from a star where is it cold enough for volatile compounds such as water, carbon dioxide, or methane to form solid ice grains. The snow line will be different for each compound. For example, the water-ice snow line will be closer to a star than the methane snow line.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#snow-line",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "roche-limit",
+      "term": "Roche limit",
+      "letter": "n",
+      "definition": "The closest distance from the center of a planet that a satellite can approach without being pulled apart by the planet's gravitational field, named for French mathematician Édouard Albert Roche (1820-1883).",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#roche-limit",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "transit",
+      "term": "transit",
+      "letter": "n",
+      "definition": "The passage of a celestial body or satellite across the face of a relatively larger body, such as a planet crossing the face of its host star. Thousands of exoplanets have been discovered through transits because the events measurably and regularly dim the star's light. Transit photometry is the measure of the light changes caused by transit events.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#transit",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "transit-technique",
+      "term": "transit technique/transit method",
+      "letter": "n",
+      "definition": "A technique for detecting and studying exoplanets. When a planet passes directly between a star and its observer, it dims the star's light by a measurable amount. Transits can help determine a variety of exoplanet characteristics, including its orbit or period, the size of the planet, and details about its atmosphere.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#transit-technique",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "transiting-planet",
+      "term": "transiting planet",
+      "letter": "n",
+      "definition": "A planet that transits its star, or appears to cross the face of the star as it orbits. Whether or not a planet is \"transiting\" depends on the orientation of the planet's orbit with respect to the viewer. For example, we can observe a transit when the planet passes between its star and the telescope.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#transiting-planet",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "eclipse",
+      "term": "eclipse",
+      "letter": "e",
+      "definition": "The total or partial obscuring of one celestial body by another, as when the Moon blocks the Sun during a solar eclipse, or the passage of one celestial body into the shadow of another, as when the Moon passes through Earth's shadow during a lunar eclipse. Orbiting objects such as binary stars or stars with exoplanets will be seen to eclipse their companions once every orbital period if the plane of their orbits lies edge-on toward Earth.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#eclipse",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "solar-eclipse",
+      "term": "solar eclipse",
+      "letter": "n",
+      "definition": "When the Earth's moon is precisely between the Earth and the Sun, blocking the light of the Sun. During a total solar eclipse, the Sun is only completely blocked by the Moon for seven and a half minutes.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#solar-eclipse",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "occultation",
+      "term": "occultation",
+      "letter": "n",
+      "definition": "The concealment of one celestial body by another passing between it and an observer. The Moon may occult a planet or star, for example.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#occultation",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "secondary-eclipse",
+      "term": "secondary eclipse",
+      "letter": "n",
+      "definition": "The portion of a planet's orbit where it passes behind its star as viewed from an observer; a type of occultation. During a secondary eclipse, heat emitted from the planet does not contribute to the total light seen from the system. Light detected during the eclipse can be compared with the total light detected right before and after the eclipse to reveal contributions from the planet’s surface and atmosphere.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#secondary-eclipse",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "light-year",
+      "term": "light-year",
+      "letter": "h",
+      "definition": "A unit of length equal to the distance light travels in a year. In a vacuum, light travels at 671 million mph (1.1 billion kph), so 1 light-year equals about 5.8 trillion miles (9.5 trillion kilometers).",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#light-year",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "sunspots",
+      "term": "sunspots",
+      "letter": "n",
+      "definition": "Cooler (and thus darker) regions on the Sun where the magnetic field loops up out of the solar surface.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#sunspots",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "solar-flare",
+      "term": "solar flare",
+      "letter": "n",
+      "definition": "A sudden, intense increase in electromagnetic radiation from the atmosphere of our Sun. Solar flares are typically associated with sunspots. Flares develop in seconds to minutes and may last up to several hours. High-energy particles, X-rays, and radio bursts are typically emitted. Flares are often accompanied by coronal mass ejections, which may propel a large quantity of particles into the solar wind and into interplanetary space. Particle fluxes can arrive at Earth minutes, hours, or days after the flare and can disturb radio communications and power line transmissions. X-ray outbursts similar to but far more powerful than those seen from the Sun, called stellar flares, have been observed from young stars.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#solar-flare",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "solar-wind",
+      "term": "solar wind, stellar wind",
+      "letter": "n",
+      "definition": "The solar wind is a constant outflow of charged particles, especially protons and electrons, and embedded magnetic fields streaming off of the Sun at high velocities in all directions. The solar wind's composition, density, and speed vary with solar activity. It typically moves at about 895,000 mph (1.4 million km/h) in Earth's vicinity, but structures called coronal holes can generate streams traveling twice as fast. These streams interact with Earth's magnetosphere and play a role in space weather. Other types of stars, such as hot, luminous O- and B-type stars like Eta Carinae, can produce far denser and faster stellar winds than the Sun.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#solar-wind",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "corona",
+      "term": "corona (plural: coronae)",
+      "letter": "c",
+      "definition": "The faint, tenuous, uppermost level of a star's atmosphere. The Sun's corona extends many thousands of kilometers above its visible surface, gradually transforming into the solar wind that flows outward through our solar system. The solar corona is characterized by very low densities and enormously high temperatures (over 2 million F, 1 million C), although scientists aren’t sure exactly why the corona is so hot.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#corona",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "blackbody",
+      "term": "blackbody",
+      "letter": "b",
+      "definition": "An idealized opaque, non-reflective object that both emits and absorbs all forms of light perfectly. This results in a specific continuous spectrum (a blackbody spectrum)that depends only on the blackbody's temperature. Stars and planets are often described by their blackbody temperature, that is, the temperature of a perfect radiator that would emit the same total amount of light observed. The body's actual surface temperature may be quite different depending on additional properties, such as the presence of a heat-retaining atmosphere around a planet. An extreme example is Venus, which has a blackbody temperature of -42 F (-41 C) but a globally averaged surface temperature of 867 F (464 C).",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#blackbody",
+      "retrieved": "2026-12-14"
+    },
+    {
+      "slug": "temperature",
+      "term": "temperature",
+      "letter": "n",
+      "definition": "A measure of the heat of an object and the average kinetic energy of the randomly moving particles within it. Astronomers use the Kelvin scale in their research. Also see Absolute Zero.",
+      "sourceUrl": "https://science.nasa.gov/universe/glossary/#temperature",
+      "retrieved": "2026-12-14"
+    }
+  ]
+}

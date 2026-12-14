@@ -1,0 +1,639 @@
+{
+  "_source": {
+    "name": "JPL Solar System Dynamics Small-Body Database (SBDB)",
+    "url": "https://ssd-api.jpl.nasa.gov/sbdb.api",
+    "retrieved": "2026-12-14",
+    "query": "sstr=<name>&full-prec=1&cov=vec&phys-par=1",
+    "license": "U.S. Government work, public domain (JPL/SSD)",
+    "note": "Single-epoch osculating elements, not Table-1 linear rates. Gate per HANDOFF §4.3, adapted: element quality is verified within ± 1 y of the solution epoch (< 0.5% of a vs Horizons, else 'drop'); the sigma-multiple test over the full 1800-2050 window is unachievable for any osculating solution (fit arcs span 26-95 y, propagation error exceeds sigmas by 3-6 orders of magnitude), so bodies whose full-window deviation exceeds max(5×propagated sigma, 0.5% of a) ship as 'indicative' with measured deviations disclosed per body. Eris's precomputed ephemeris covers only 2000-2030.",
+    "gateMethod": "scripts/fetch-dwarfs.mjs (Horizons VECTORS, CENTER=@sun, J2000 ecliptic, UT)"
+  },
+  "bodies": [
+    {
+      "id": "pluto",
+      "name": "134340 Pluto",
+      "des": "134340",
+      "spkid": "20134340",
+      "orbitClass": "TransNeptunian Object",
+      "solnDate": null,
+      "solnSource": "JPL",
+      "orbitId": "1",
+      "epochJD": 2457588.5,
+      "fitArc": {
+        "firstObs": "1930-03-29",
+        "lastObs": "2016-07-19",
+        "nObsUsed": 7212
+      },
+      "elements": {
+        "e": {
+          "value": 0.2518378778576892,
+          "sigma": null,
+          "units": null
+        },
+        "a": {
+          "value": 39.58862938517124,
+          "sigma": null,
+          "units": "au"
+        },
+        "q": {
+          "value": 29.61871297351516,
+          "sigma": null,
+          "units": "au"
+        },
+        "i": {
+          "value": 17.14771140999114,
+          "sigma": null,
+          "units": "deg"
+        },
+        "om": {
+          "value": 110.2923840543057,
+          "sigma": null,
+          "units": "deg"
+        },
+        "w": {
+          "value": 113.7090015158565,
+          "sigma": null,
+          "units": "deg"
+        },
+        "ma": {
+          "value": 38.68366347318184,
+          "sigma": null,
+          "units": "deg"
+        },
+        "tp": {
+          "value": 2447812.094159956,
+          "sigma": null,
+          "units": "TDB"
+        },
+        "per": {
+          "value": 90981.71647718345,
+          "sigma": null,
+          "units": "d"
+        },
+        "n": {
+          "value": 0.003956838955553025,
+          "sigma": null,
+          "units": "deg/d"
+        },
+        "ad": {
+          "value": 49.55854579682732,
+          "sigma": null,
+          "units": "au"
+        }
+      },
+      "keplerElements": {
+        "a": 39.58862938517124,
+        "aRate": 0,
+        "e": 0.2518378778576892,
+        "eRate": 0,
+        "i": 17.14771140999114,
+        "iRate": 0,
+        "L": 238.77189281545932,
+        "LRate": 144.52354285157423,
+        "longPeri": 224.0013855701622,
+        "longPeriRate": 0,
+        "longNode": 110.2923840543057,
+        "longNodeRate": 0
+      },
+      "phys": {
+        "H": {
+          "value": "-0.55",
+          "units": null,
+          "desc": "absolute magnitude (magnitude at 1 au from Sun and observer)",
+          "ref": "MPO966248"
+        },
+        "rot_per": {
+          "value": "153.2935",
+          "units": "h",
+          "desc": "body rotation period (synodic)",
+          "ref": "LCDB (Rev. 2023-October); Warner et al., 2009"
+        }
+      },
+      "verdict": "indicative",
+      "gate": {
+        "epochQualityWindow": "solution epoch ± 1 y, step 30 d",
+        "epochQualityMaxDevKm": 224651.95866446194,
+        "nearEpochWindow": "2007-01-01 .. 2027-01-01",
+        "nearEpochMaxDevKm": 5635000.332342236,
+        "fullWindow": "1800-01-05 .. 2049-12-01",
+        "fullWindowMaxDevKm": 160594022.88833463,
+        "propagatedSigmaKm": 0,
+        "method": "Horizons VECTORS, CENTER=@sun, J2000 ecliptic, UT; our kepler.ts positionAU with rates=0 and mean motion folded into L"
+      }
+    },
+    {
+      "id": "ceres",
+      "name": "1 Ceres",
+      "des": "1",
+      "spkid": "20000001",
+      "orbitClass": "Main-belt Asteroid",
+      "solnDate": "2021-04-13 11:04:44",
+      "solnSource": "JPL",
+      "orbitId": "48",
+      "epochJD": 2461200.5,
+      "fitArc": {
+        "firstObs": "1995-01-05",
+        "lastObs": "2021-01-28",
+        "nObsUsed": 1075
+      },
+      "elements": {
+        "e": {
+          "value": 0.07969229514816586,
+          "sigma": 4.7755e-12,
+          "units": null
+        },
+        "a": {
+          "value": 2.765552595034094,
+          "sigma": 1.0134e-11,
+          "units": "au"
+        },
+        "q": {
+          "value": 2.545159361382861,
+          "sigma": 1.9113e-11,
+          "units": "au"
+        },
+        "i": {
+          "value": 10.58802780183462,
+          "sigma": 4.6124e-9,
+          "units": "deg"
+        },
+        "om": {
+          "value": 80.24862682043221,
+          "sigma": 6.1807e-8,
+          "units": "deg"
+        },
+        "w": {
+          "value": 73.29421453021587,
+          "sigma": 6.6076e-8,
+          "units": "deg"
+        },
+        "ma": {
+          "value": 274.4193463761342,
+          "sigma": 6.1728e-9,
+          "units": "deg"
+        },
+        "tp": {
+          "value": 2461599.841466614,
+          "sigma": 2.8446e-8,
+          "units": "TDB"
+        },
+        "per": {
+          "value": 1679.853119758983,
+          "sigma": 9.2333e-9,
+          "units": "d"
+        },
+        "n": {
+          "value": 0.21430445064843,
+          "sigma": 1.1779e-12,
+          "units": "deg/d"
+        },
+        "ad": {
+          "value": 2.985945828685327,
+          "sigma": 1.0942e-11,
+          "units": "au"
+        }
+      },
+      "keplerElements": {
+        "a": 2.765552595034094,
+        "aRate": 0,
+        "e": 0.07969229514816586,
+        "eRate": 0,
+        "i": 10.58802780183462,
+        "iRate": 0,
+        "L": -2001.2544355091293,
+        "LRate": 7827.470059933906,
+        "longPeri": 153.54284135064808,
+        "longPeriRate": 0,
+        "longNode": 80.24862682043221,
+        "longNodeRate": 0
+      },
+      "phys": {
+        "H": {
+          "value": "3.34",
+          "units": null,
+          "desc": "absolute magnitude (magnitude at 1 au from Sun and observer)",
+          "ref": "MPO980521"
+        },
+        "G": {
+          "value": "0.12",
+          "units": null,
+          "desc": "magnitude slope parameter used in the standard asteroid H/G magnitude law",
+          "ref": "PDS3 (MPC 17257)"
+        },
+        "diameter": {
+          "value": "939.4",
+          "units": "km",
+          "desc": "effective body diameter",
+          "ref": "Nature vol. 537, pp515-517 (22 September 2016)"
+        },
+        "extent": {
+          "value": "964.4 x 964.2 x 891.8",
+          "units": "km",
+          "desc": "tri(or bi)-axial body dimensions",
+          "ref": "Nature vol. 537, pp515-517 (22 September 2016)"
+        },
+        "GM": {
+          "value": "62.6284",
+          "units": "km^3/s^2",
+          "desc": "standard gravitational parameter: product of the mass (M) and gravitational constant (G)",
+          "ref": "Nature vol. 537, pp515-517 (22 September 2016)"
+        },
+        "density": {
+          "value": "2.162",
+          "units": "g/cm^3",
+          "desc": "bulk density",
+          "ref": "Nature vol. 537, pp515-517 (22 September 2016)"
+        },
+        "rot_per": {
+          "value": "9.074170",
+          "units": "h",
+          "desc": "body rotation period (synodic)",
+          "ref": "Nature vol. 537, pp515-517 (22 September 2016)"
+        },
+        "pole": {
+          "value": "291.421/66.758",
+          "units": null,
+          "desc": "spin-pole direction in R.A./Dec.",
+          "ref": "Nature vol. 537, pp515-517 (22 September 2016)"
+        },
+        "albedo": {
+          "value": "0.090",
+          "units": null,
+          "desc": "geometric albedo",
+          "ref": "Li et al. (2006) Icarus v182:pp143-160"
+        },
+        "BV": {
+          "value": "0.713",
+          "units": null,
+          "desc": "color index B-V magnitude difference",
+          "ref": "EAR-A-5-DDR-UBV-MEAN-VALUES-V1.2"
+        },
+        "UB": {
+          "value": "0.426",
+          "units": null,
+          "desc": "color index U-B magnitude difference",
+          "ref": "EAR-A-5-DDR-UBV-MEAN-VALUES-V1.2"
+        },
+        "spec_T": {
+          "value": "G",
+          "units": null,
+          "desc": "Tholen spectral taxonomic classification",
+          "ref": "EAR-A-5-DDR-TAXONOMY-V4.0"
+        },
+        "spec_B": {
+          "value": "C",
+          "units": null,
+          "desc": "SMASSII spectral taxonomic classification",
+          "ref": "EAR-A-5-DDR-TAXONOMY-V4.0"
+        }
+      },
+      "verdict": "indicative",
+      "gate": {
+        "epochQualityWindow": "solution epoch ± 1 y, step 30 d",
+        "epochQualityMaxDevKm": 393221.93001833087,
+        "nearEpochWindow": "2016-01-01 .. 2036-01-01",
+        "nearEpochMaxDevKm": 7992611.080547542,
+        "fullWindow": "1800-01-05 .. 2049-12-01",
+        "fullWindowMaxDevKm": 127940377.66168606,
+        "propagatedSigmaKm": 0.6556844834987418,
+        "method": "Horizons VECTORS, CENTER=@sun, J2000 ecliptic, UT; our kepler.ts positionAU with rates=0 and mean motion folded into L"
+      }
+    },
+    {
+      "id": "haumea",
+      "name": "136108 Haumea",
+      "des": "136108",
+      "spkid": "20136108",
+      "orbitClass": "TransNeptunian Object",
+      "solnDate": "2026-06-06 21:06:04",
+      "solnSource": "JPL",
+      "orbitId": "132",
+      "epochJD": 2461200.5,
+      "fitArc": {
+        "firstObs": "1955-03-22",
+        "lastObs": "2026-04-14",
+        "nObsUsed": 6692
+      },
+      "elements": {
+        "e": {
+          "value": 0.1944430148898797,
+          "sigma": 0.0000011561,
+          "units": null
+        },
+        "a": {
+          "value": 43.06029023650952,
+          "sigma": 0.000040486,
+          "units": "au"
+        },
+        "q": {
+          "value": 34.68751758088936,
+          "sigma": 0.000064457,
+          "units": "au"
+        },
+        "i": {
+          "value": 28.20847393040364,
+          "sigma": 0.0000011546,
+          "units": "deg"
+        },
+        "om": {
+          "value": 121.7860561329425,
+          "sigma": 0.000018066,
+          "units": "deg"
+        },
+        "w": {
+          "value": 240.6905472508661,
+          "sigma": 0.0006965,
+          "units": "deg"
+        },
+        "ma": {
+          "value": 223.2104118812299,
+          "sigma": 0.0010214,
+          "units": "deg"
+        },
+        "tp": {
+          "value": 2500416.599615283,
+          "sigma": 0.27214,
+          "units": "TDB"
+        },
+        "per": {
+          "value": 103208.1173403618,
+          "sigma": 0.14556,
+          "units": "d"
+        },
+        "n": {
+          "value": 0.003488097731816818,
+          "sigma": 4.9193e-9,
+          "units": "deg/d"
+        },
+        "ad": {
+          "value": 51.43306289212968,
+          "sigma": 0.000048358,
+          "units": "au"
+        }
+      },
+      "keplerElements": {
+        "a": 43.06029023650952,
+        "aRate": 0,
+        "e": 0.1944430148898797,
+        "eRate": 0,
+        "i": 28.20847393040364,
+        "iRate": 0,
+        "L": 192.00768761548082,
+        "LRate": 127.40276965460927,
+        "longPeri": 362.4766033838086,
+        "longPeriRate": 0,
+        "longNode": 121.7860561329425,
+        "longNodeRate": 0
+      },
+      "phys": {
+        "H": {
+          "value": "0.14",
+          "units": null,
+          "desc": "absolute magnitude (magnitude at 1 au from Sun and observer)",
+          "ref": "E2025R45"
+        },
+        "rot_per": {
+          "value": "3.9154",
+          "units": "h",
+          "desc": "body rotation period (synodic)",
+          "ref": "LCDB (Rev. 2023-October); Warner et al., 2009"
+        }
+      },
+      "verdict": "indicative",
+      "gate": {
+        "epochQualityWindow": "solution epoch ± 1 y, step 30 d",
+        "epochQualityMaxDevKm": 210113.04948726564,
+        "nearEpochWindow": "2016-01-01 .. 2036-01-01",
+        "nearEpochMaxDevKm": 4918217.993139963,
+        "fullWindow": "1800-01-05 .. 2049-12-01",
+        "fullWindowMaxDevKm": 88157538.34449275,
+        "propagatedSigmaKm": 139140.1297045404,
+        "method": "Horizons VECTORS, CENTER=@sun, J2000 ecliptic, UT; our kepler.ts positionAU with rates=0 and mean motion folded into L"
+      }
+    },
+    {
+      "id": "makemake",
+      "name": "136472 Makemake",
+      "des": "136472",
+      "spkid": "20136472",
+      "orbitClass": "TransNeptunian Object",
+      "solnDate": "2026-06-06 21:09:02",
+      "solnSource": "JPL",
+      "orbitId": "130",
+      "epochJD": 2461200.5,
+      "fitArc": {
+        "firstObs": "1955-01-29",
+        "lastObs": "2026-04-05",
+        "nObsUsed": 6348
+      },
+      "elements": {
+        "e": {
+          "value": 0.1588889953992523,
+          "sigma": 0.000001185,
+          "units": null
+        },
+        "a": {
+          "value": 45.57093317300052,
+          "sigma": 0.000053653,
+          "units": "au"
+        },
+        "q": {
+          "value": 38.33021338173601,
+          "sigma": 0.000090359,
+          "units": "au"
+        },
+        "i": {
+          "value": 29.02785603743067,
+          "sigma": 0.0000014175,
+          "units": "deg"
+        },
+        "om": {
+          "value": 79.2948338209406,
+          "sigma": 0.000014106,
+          "units": "deg"
+        },
+        "w": {
+          "value": 297.0922733397207,
+          "sigma": 0.00097128,
+          "units": "deg"
+        },
+        "ma": {
+          "value": 169.9379962048232,
+          "sigma": 0.001332,
+          "units": "deg"
+        },
+        "tp": {
+          "value": 2408158.6940986165,
+          "sigma": 0.4032,
+          "units": "TDB"
+        },
+        "per": {
+          "value": 112364.8068762869,
+          "sigma": 0.19844,
+          "units": "d"
+        },
+        "n": {
+          "value": 0.003203850120050116,
+          "sigma": 5.6581e-9,
+          "units": "deg/d"
+        },
+        "ad": {
+          "value": 52.81165296426503,
+          "sigma": 0.000062178,
+          "units": "au"
+        }
+      },
+      "keplerElements": {
+        "a": 45.57093317300052,
+        "aRate": 0,
+        "e": 0.1588889953992523,
+        "eRate": 0,
+        "i": 29.02785603743067,
+        "iRate": 0,
+        "L": 515.39032853134,
+        "LRate": 117.02062563483048,
+        "longPeri": 376.3871071606613,
+        "longPeriRate": 0,
+        "longNode": 79.2948338209406,
+        "longNodeRate": 0
+      },
+      "phys": {
+        "H": {
+          "value": "-0.25",
+          "units": null,
+          "desc": "absolute magnitude (magnitude at 1 au from Sun and observer)",
+          "ref": "MPO938351"
+        },
+        "rot_per": {
+          "value": "22.8266",
+          "units": "h",
+          "desc": "body rotation period (synodic)",
+          "ref": "LCDB (Rev. 2023-October); Warner et al., 2009"
+        }
+      },
+      "verdict": "indicative",
+      "gate": {
+        "epochQualityWindow": "solution epoch ± 1 y, step 30 d",
+        "epochQualityMaxDevKm": 211001.01494630094,
+        "nearEpochWindow": "2016-01-01 .. 2036-01-01",
+        "nearEpochMaxDevKm": 4919810.039134565,
+        "fullWindow": "1800-01-05 .. 2049-12-01",
+        "fullWindowMaxDevKm": 89632925.92267013,
+        "propagatedSigmaKm": 196319.5291105015,
+        "method": "Horizons VECTORS, CENTER=@sun, J2000 ecliptic, UT; our kepler.ts positionAU with rates=0 and mean motion folded into L"
+      }
+    },
+    {
+      "id": "eris",
+      "name": "136199 Eris",
+      "des": "136199",
+      "spkid": "20136199",
+      "orbitClass": "TransNeptunian Object",
+      "solnDate": "2026-06-06 21:06:42",
+      "solnSource": "JPL",
+      "orbitId": "103",
+      "epochJD": 2461200.5,
+      "fitArc": {
+        "firstObs": "1954-09-03",
+        "lastObs": "2026-02-06",
+        "nObsUsed": 4064
+      },
+      "elements": {
+        "e": {
+          "value": 0.4382385347971672,
+          "sigma": 0.0000034663,
+          "units": null
+        },
+        "a": {
+          "value": 67.93394687853566,
+          "sigma": 0.0002545,
+          "units": "au"
+        },
+        "q": {
+          "value": 38.16267353549761,
+          "sigma": 0.00015516,
+          "units": "au"
+        },
+        "i": {
+          "value": 43.9258279471791,
+          "sigma": 0.000031852,
+          "units": "deg"
+        },
+        "om": {
+          "value": 36.00477044417249,
+          "sigma": 0.000014831,
+          "units": "deg"
+        },
+        "w": {
+          "value": 150.7949235840312,
+          "sigma": 0.0021022,
+          "units": "deg"
+        },
+        "ma": {
+          "value": 211.774434275007,
+          "sigma": 0.0048207,
+          "units": "deg"
+        },
+        "tp": {
+          "value": 2545407.716847013,
+          "sigma": 2.3016,
+          "units": "TDB"
+        },
+        "per": {
+          "value": 204516.6629430732,
+          "sigma": 1.1493,
+          "units": "d"
+        },
+        "n": {
+          "value": 0.001760247770619088,
+          "sigma": 9.8915e-9,
+          "units": "deg/d"
+        },
+        "ad": {
+          "value": 97.70522022157373,
+          "sigma": 0.00036603,
+          "units": "au"
+        }
+      },
+      "keplerElements": {
+        "a": 67.93394687853566,
+        "aRate": 0,
+        "e": 0.4382385347971672,
+        "eRate": 0,
+        "i": 43.9258279471791,
+        "iRate": 0,
+        "L": 21.57805595399796,
+        "LRate": 64.29304982186218,
+        "longPeri": 186.7996940282037,
+        "longPeriRate": 0,
+        "longNode": 36.00477044417249,
+        "longNodeRate": 0
+      },
+      "phys": {
+        "H": {
+          "value": "-1.26",
+          "units": null,
+          "desc": "absolute magnitude (magnitude at 1 au from Sun and observer)",
+          "ref": "MPO966273"
+        },
+        "rot_per": {
+          "value": "25.9",
+          "units": "h",
+          "desc": "body rotation period (synodic)",
+          "ref": "LCDB (Rev. 2023-October); Warner et al., 2009"
+        }
+      },
+      "verdict": "gated",
+      "gate": {
+        "epochQualityWindow": "solution epoch ± 1 y, step 30 d",
+        "epochQualityMaxDevKm": 245341.84681559828,
+        "nearEpochWindow": "2008-01-01 .. 2029-12-01",
+        "nearEpochMaxDevKm": 7791448.026323463,
+        "fullWindow": "2000-01-01 .. 2030-01-01",
+        "fullWindowMaxDevKm": 9525253.901344111,
+        "propagatedSigmaKm": 933628.7088963614,
+        "method": "Horizons VECTORS, CENTER=@sun, J2000 ecliptic, UT; our kepler.ts positionAU with rates=0 and mean motion folded into L"
+      }
+    }
+  ]
+}

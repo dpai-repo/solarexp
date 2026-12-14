@@ -1,82 +1,1617 @@
 {
   "_source": {
-    "name": "NASA NSSDCA Planetary Fact Sheets",
-    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
-    "retrieved": "2026-12-13",
-    "note": "Canonical URLs unreachable from build environment; values transcribed from archived copies (web.archive.org snapshots of the same pages) on 2026-12-13. Re-verify against canonical pages when network permits."
+    "name": "NASA NSSDCA Planetary Fact Sheets — Zenodo time-series archive",
+    "citation": "Aye, K. M. (2026), NSSDC Planetary Fact Sheet Time Series (1996–2025), Zenodo, DOI 10.5281/zenodo.20122986",
+    "conceptDoi": "10.5281/zenodo.20122986",
+    "version": "1.1.0",
+    "versionDoi": "10.5281/zenodo.20426712",
+    "file": "parsed_archive.json.gz",
+    "md5": "a8a68c66b3d9dd7788d1cb1025013b18",
+    "bytes": 43914,
+    "retrieved": "2026-12-14",
+    "license": "MIT (curation); underlying NSSDC data: U.S. Government public domain",
+    "note": "Latest capture per field per body, selected by NSSDC page_date; per-field provenance (page date, Wayback URL) in each field. Gas-giant surface gravity (1-bar level) is recovered from raw_html.tar.gz in the same verified archive because the v1.1.0 JSON parser omits that row (field marked extraction:'raw-html'). `description` fields are editorial summaries, not NSSDC data. HANDOFF §4.1's concept DOI (10.5281/zenodo.20122987) is actually the v1.0.0 record; the concept is 10.5281/zenodo.20122986.",
+    "url": "https://zenodo.org/records/20426712"
   },
   "bodies": [
     {
       "id": "mercury",
-      "massKg": 3.301e23, "meanRadiusKm": 2439.7, "densityKgM3": 5429,
-      "surfaceGravityMs2": 3.7, "escapeVelocityKms": 4.3, "blackbodyTempK": 439.6,
-      "rotationPeriodHrs": 1407.6, "dayLengthHrs": 4222.6, "obliquityDeg": 0.034,
-      "moons": 0, "semimajorAxisKm": 5.7909e7, "orbitalPeriodDays": 87.969,
-      "meanOrbitalVelocityKms": 47.36, "orbitEccentricity": 0.2056, "orbitInclinationDeg": 7.004,
+      "name": "Mercury",
+      "sheet": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+      "fields": {
+        "massKg": {
+          "value": 3.301e+23,
+          "zenodoField": "mass",
+          "raw": "0.33010",
+          "rawUnit": "10^24 kg",
+          "unit": "kg",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250821200511",
+          "waybackUrl": "https://web.archive.org/web/20250821200511id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+        },
+        "meanRadiusKm": {
+          "value": 2439.7,
+          "zenodoField": "volumetric_mean_radius",
+          "raw": "2439.7",
+          "rawUnit": "km",
+          "unit": "km",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250821200511",
+          "waybackUrl": "https://web.archive.org/web/20250821200511id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+        },
+        "densityKgM3": {
+          "value": 5429,
+          "zenodoField": "mean_density",
+          "raw": "5429",
+          "rawUnit": "kg/m^3",
+          "unit": "kg/m^3",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250821200511",
+          "waybackUrl": "https://web.archive.org/web/20250821200511id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+        },
+        "surfaceGravityMs2": {
+          "value": 3.7,
+          "zenodoField": "surface_gravity",
+          "raw": "3.70",
+          "rawUnit": "m/s^2",
+          "unit": "m/s^2",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250821200511",
+          "waybackUrl": "https://web.archive.org/web/20250821200511id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+        },
+        "escapeVelocityKms": {
+          "value": 4.3,
+          "zenodoField": "escape_velocity",
+          "raw": "4.3",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250821200511",
+          "waybackUrl": "https://web.archive.org/web/20250821200511id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+        },
+        "blackbodyTempK": {
+          "value": 439.6,
+          "zenodoField": "black_body_temperature",
+          "raw": "439.6",
+          "rawUnit": "K",
+          "unit": "K",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250821200511",
+          "waybackUrl": "https://web.archive.org/web/20250821200511id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+        },
+        "rotationPeriodHrs": {
+          "value": 1407.6,
+          "zenodoField": "sidereal_rotation_period",
+          "raw": "1407.6",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250821200511",
+          "waybackUrl": "https://web.archive.org/web/20250821200511id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+        },
+        "dayLengthHrs": {
+          "value": 4222.6,
+          "zenodoField": "length_of_day",
+          "raw": "4222.6",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250821200511",
+          "waybackUrl": "https://web.archive.org/web/20250821200511id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+        },
+        "obliquityDeg": {
+          "value": 0.034,
+          "zenodoField": "obliquity_to_orbit",
+          "raw": "0.034",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250821200511",
+          "waybackUrl": "https://web.archive.org/web/20250821200511id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+        },
+        "moons": {
+          "value": 0,
+          "zenodoField": "number_of_satellites",
+          "raw": "0",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250821200511",
+          "waybackUrl": "https://web.archive.org/web/20250821200511id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+        },
+        "semimajorAxisKm": {
+          "value": 57909000,
+          "zenodoField": "semimajor_axis",
+          "raw": "57.909",
+          "rawUnit": "10^6 km",
+          "unit": "km",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250821200511",
+          "waybackUrl": "https://web.archive.org/web/20250821200511id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+        },
+        "orbitalPeriodDays": {
+          "value": 87.969,
+          "zenodoField": "sidereal_orbit_period",
+          "raw": "87.969",
+          "rawUnit": "days",
+          "unit": "days",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250821200511",
+          "waybackUrl": "https://web.archive.org/web/20250821200511id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+        },
+        "meanOrbitalVelocityKms": {
+          "value": 47.36,
+          "zenodoField": "mean_orbital_velocity",
+          "raw": "47.36",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250821200511",
+          "waybackUrl": "https://web.archive.org/web/20250821200511id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+        },
+        "orbitEccentricity": {
+          "value": 0.2056,
+          "zenodoField": "orbit_eccentricity",
+          "raw": "0.2056",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250821200511",
+          "waybackUrl": "https://web.archive.org/web/20250821200511id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+        },
+        "orbitInclinationDeg": {
+          "value": 7.004,
+          "zenodoField": "orbit_inclination",
+          "raw": "7.004",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250821200511",
+          "waybackUrl": "https://web.archive.org/web/20250821200511id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+        }
+      },
       "description": "Smallest planet; most eccentric orbit; virtually no atmosphere."
     },
     {
       "id": "venus",
-      "massKg": 4.8673e24, "meanRadiusKm": 6051.8, "densityKgM3": 5243,
-      "surfaceGravityMs2": 8.87, "escapeVelocityKms": 10.36, "blackbodyTempK": 226.6,
-      "rotationPeriodHrs": -5832.6, "dayLengthHrs": 2802.0, "obliquityDeg": 177.36,
-      "moons": 0, "semimajorAxisKm": 1.0821e8, "orbitalPeriodDays": 224.701,
-      "meanOrbitalVelocityKms": 35.02, "orbitEccentricity": 0.0068, "orbitInclinationDeg": 3.395,
+      "name": "Venus",
+      "sheet": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+      "fields": {
+        "massKg": {
+          "value": 4.8673e+24,
+          "zenodoField": "mass",
+          "raw": "4.8673",
+          "rawUnit": "10^24 kg",
+          "unit": "kg",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171848",
+          "waybackUrl": "https://web.archive.org/web/20250820171848id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+        },
+        "meanRadiusKm": {
+          "value": 6051.8,
+          "zenodoField": "volumetric_mean_radius",
+          "raw": "6051.8",
+          "rawUnit": "km",
+          "unit": "km",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171848",
+          "waybackUrl": "https://web.archive.org/web/20250820171848id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+        },
+        "densityKgM3": {
+          "value": 5243,
+          "zenodoField": "mean_density",
+          "raw": "5243",
+          "rawUnit": "kg/m^3",
+          "unit": "kg/m^3",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171848",
+          "waybackUrl": "https://web.archive.org/web/20250820171848id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+        },
+        "surfaceGravityMs2": {
+          "value": 8.87,
+          "zenodoField": "surface_gravity",
+          "raw": "8.87",
+          "rawUnit": "m/s^2",
+          "unit": "m/s^2",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171848",
+          "waybackUrl": "https://web.archive.org/web/20250820171848id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+        },
+        "escapeVelocityKms": {
+          "value": 10.36,
+          "zenodoField": "escape_velocity",
+          "raw": "10.36",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171848",
+          "waybackUrl": "https://web.archive.org/web/20250820171848id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+        },
+        "blackbodyTempK": {
+          "value": 226.6,
+          "zenodoField": "black_body_temperature",
+          "raw": "226.6",
+          "rawUnit": "K",
+          "unit": "K",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171848",
+          "waybackUrl": "https://web.archive.org/web/20250820171848id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+        },
+        "rotationPeriodHrs": {
+          "value": -5832.6,
+          "zenodoField": "sidereal_rotation_period",
+          "raw": "-5832.6",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171848",
+          "waybackUrl": "https://web.archive.org/web/20250820171848id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+        },
+        "dayLengthHrs": {
+          "value": 2802,
+          "zenodoField": "length_of_day",
+          "raw": "2802.0",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171848",
+          "waybackUrl": "https://web.archive.org/web/20250820171848id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+        },
+        "obliquityDeg": {
+          "value": 177.36,
+          "zenodoField": "obliquity_to_orbit",
+          "raw": "177.36",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171848",
+          "waybackUrl": "https://web.archive.org/web/20250820171848id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+        },
+        "moons": {
+          "value": 0,
+          "zenodoField": "number_of_satellites",
+          "raw": "0",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171848",
+          "waybackUrl": "https://web.archive.org/web/20250820171848id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+        },
+        "semimajorAxisKm": {
+          "value": 108210000,
+          "zenodoField": "semimajor_axis",
+          "raw": "108.210",
+          "rawUnit": "10^6 km",
+          "unit": "km",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171848",
+          "waybackUrl": "https://web.archive.org/web/20250820171848id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+        },
+        "orbitalPeriodDays": {
+          "value": 224.701,
+          "zenodoField": "sidereal_orbit_period",
+          "raw": "224.701",
+          "rawUnit": "days",
+          "unit": "days",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171848",
+          "waybackUrl": "https://web.archive.org/web/20250820171848id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+        },
+        "meanOrbitalVelocityKms": {
+          "value": 35.02,
+          "zenodoField": "mean_orbital_velocity",
+          "raw": "35.02",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171848",
+          "waybackUrl": "https://web.archive.org/web/20250820171848id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+        },
+        "orbitEccentricity": {
+          "value": 0.0068,
+          "zenodoField": "orbit_eccentricity",
+          "raw": "0.0068",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171848",
+          "waybackUrl": "https://web.archive.org/web/20250820171848id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+        },
+        "orbitInclinationDeg": {
+          "value": 3.395,
+          "zenodoField": "orbit_inclination",
+          "raw": "3.395",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171848",
+          "waybackUrl": "https://web.archive.org/web/20250820171848id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+        }
+      },
       "description": "Nearly Earth-sized twin; retrograde spin; runaway greenhouse atmosphere."
     },
     {
       "id": "earth",
-      "massKg": 5.9722e24, "meanRadiusKm": 6371.0, "densityKgM3": 5513,
-      "surfaceGravityMs2": 9.82, "escapeVelocityKms": 11.186, "blackbodyTempK": 254.0,
-      "rotationPeriodHrs": 23.9345, "dayLengthHrs": 24.0, "obliquityDeg": 23.44,
-      "moons": 1, "semimajorAxisKm": 1.49598e8, "orbitalPeriodDays": 365.256,
-      "meanOrbitalVelocityKms": 29.78, "orbitEccentricity": 0.0167, "orbitInclinationDeg": 0.0,
+      "name": "Earth",
+      "sheet": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "fields": {
+        "massKg": {
+          "value": 5.9722e+24,
+          "zenodoField": "mass",
+          "raw": "5.9722",
+          "rawUnit": "10^24 kg",
+          "unit": "kg",
+          "pageDate": "2024-11-15",
+          "waybackTimestamp": "20250819180903",
+          "waybackUrl": "https://web.archive.org/web/20250819180903id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        },
+        "meanRadiusKm": {
+          "value": 6371,
+          "zenodoField": "volumetric_mean_radius",
+          "raw": "6371.000",
+          "rawUnit": "km",
+          "unit": "km",
+          "pageDate": "2024-11-15",
+          "waybackTimestamp": "20250819180903",
+          "waybackUrl": "https://web.archive.org/web/20250819180903id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        },
+        "densityKgM3": {
+          "value": 5513,
+          "zenodoField": "mean_density",
+          "raw": "5513",
+          "rawUnit": "kg/m^3",
+          "unit": "kg/m^3",
+          "pageDate": "2024-11-15",
+          "waybackTimestamp": "20250819180903",
+          "waybackUrl": "https://web.archive.org/web/20250819180903id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        },
+        "surfaceGravityMs2": {
+          "value": 9.82,
+          "zenodoField": "surface_gravity",
+          "raw": "9.820",
+          "rawUnit": "m/s^2",
+          "unit": "m/s^2",
+          "pageDate": "2024-11-15",
+          "waybackTimestamp": "20250819180903",
+          "waybackUrl": "https://web.archive.org/web/20250819180903id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        },
+        "escapeVelocityKms": {
+          "value": 11.186,
+          "zenodoField": "escape_velocity",
+          "raw": "11.186",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2024-11-15",
+          "waybackTimestamp": "20250819180903",
+          "waybackUrl": "https://web.archive.org/web/20250819180903id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        },
+        "blackbodyTempK": {
+          "value": 254,
+          "zenodoField": "black_body_temperature",
+          "raw": "254.0",
+          "rawUnit": "K",
+          "unit": "K",
+          "pageDate": "2024-11-15",
+          "waybackTimestamp": "20250819180903",
+          "waybackUrl": "https://web.archive.org/web/20250819180903id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        },
+        "rotationPeriodHrs": {
+          "value": 23.9345,
+          "zenodoField": "sidereal_rotation_period",
+          "raw": "23.9345",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2024-11-15",
+          "waybackTimestamp": "20250819180903",
+          "waybackUrl": "https://web.archive.org/web/20250819180903id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        },
+        "dayLengthHrs": {
+          "value": 24,
+          "zenodoField": "length_of_day",
+          "raw": "24.0000",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2024-11-15",
+          "waybackTimestamp": "20250819180903",
+          "waybackUrl": "https://web.archive.org/web/20250819180903id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        },
+        "obliquityDeg": {
+          "value": 23.44,
+          "zenodoField": "obliquity_to_orbit",
+          "raw": "23.44",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2024-11-15",
+          "waybackTimestamp": "20250819180903",
+          "waybackUrl": "https://web.archive.org/web/20250819180903id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        },
+        "moons": {
+          "value": 1,
+          "zenodoField": "number_of_satellites",
+          "raw": "1",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2024-11-15",
+          "waybackTimestamp": "20250819180903",
+          "waybackUrl": "https://web.archive.org/web/20250819180903id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        },
+        "semimajorAxisKm": {
+          "value": 149598000,
+          "zenodoField": "semimajor_axis",
+          "raw": "149.598",
+          "rawUnit": "10^6 km",
+          "unit": "km",
+          "pageDate": "2024-11-15",
+          "waybackTimestamp": "20250819180903",
+          "waybackUrl": "https://web.archive.org/web/20250819180903id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        },
+        "orbitalPeriodDays": {
+          "value": 365.256,
+          "zenodoField": "sidereal_orbit_period",
+          "raw": "365.256",
+          "rawUnit": "days",
+          "unit": "days",
+          "pageDate": "2024-11-15",
+          "waybackTimestamp": "20250819180903",
+          "waybackUrl": "https://web.archive.org/web/20250819180903id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        },
+        "meanOrbitalVelocityKms": {
+          "value": 29.78,
+          "zenodoField": "mean_orbital_velocity",
+          "raw": "29.78",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2024-11-15",
+          "waybackTimestamp": "20250819180903",
+          "waybackUrl": "https://web.archive.org/web/20250819180903id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        },
+        "orbitEccentricity": {
+          "value": 0.0167,
+          "zenodoField": "orbit_eccentricity",
+          "raw": "0.0167",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2024-11-15",
+          "waybackTimestamp": "20250819180903",
+          "waybackUrl": "https://web.archive.org/web/20250819180903id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        },
+        "orbitInclinationDeg": {
+          "value": 0,
+          "zenodoField": "orbit_inclination",
+          "raw": "0.000",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2024-11-15",
+          "waybackTimestamp": "20250819180903",
+          "waybackUrl": "https://web.archive.org/web/20250819180903id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        }
+      },
       "description": "Densest planet; only known world with liquid surface water and life."
     },
     {
       "id": "mars",
-      "massKg": 6.4169e23, "meanRadiusKm": 3389.5, "densityKgM3": 3934,
-      "surfaceGravityMs2": 3.73, "escapeVelocityKms": 5.03, "blackbodyTempK": 209.8,
-      "rotationPeriodHrs": 24.6229, "dayLengthHrs": 24.6597, "obliquityDeg": 25.19,
-      "moons": 2, "semimajorAxisKm": 2.27956e8, "orbitalPeriodDays": 686.98,
-      "meanOrbitalVelocityKms": 24.08, "orbitEccentricity": 0.0935, "orbitInclinationDeg": 1.848,
+      "name": "Mars",
+      "sheet": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+      "fields": {
+        "massKg": {
+          "value": 6.4169e+23,
+          "zenodoField": "mass",
+          "raw": "0.64169",
+          "rawUnit": "10^24 kg",
+          "unit": "kg",
+          "pageDate": "2025-05-19",
+          "waybackTimestamp": "20250820142225",
+          "waybackUrl": "https://web.archive.org/web/20250820142225id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        },
+        "meanRadiusKm": {
+          "value": 3389.5,
+          "zenodoField": "volumetric_mean_radius",
+          "raw": "3389.5",
+          "rawUnit": "km",
+          "unit": "km",
+          "pageDate": "2025-05-19",
+          "waybackTimestamp": "20250820142225",
+          "waybackUrl": "https://web.archive.org/web/20250820142225id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        },
+        "densityKgM3": {
+          "value": 3934,
+          "zenodoField": "mean_density",
+          "raw": "3934",
+          "rawUnit": "kg/m^3",
+          "unit": "kg/m^3",
+          "pageDate": "2025-05-19",
+          "waybackTimestamp": "20250820142225",
+          "waybackUrl": "https://web.archive.org/web/20250820142225id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        },
+        "surfaceGravityMs2": {
+          "value": 3.73,
+          "zenodoField": "surface_gravity",
+          "raw": "3.73",
+          "rawUnit": "m/s^2",
+          "unit": "m/s^2",
+          "pageDate": "2025-05-19",
+          "waybackTimestamp": "20250820142225",
+          "waybackUrl": "https://web.archive.org/web/20250820142225id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        },
+        "escapeVelocityKms": {
+          "value": 5.03,
+          "zenodoField": "escape_velocity",
+          "raw": "5.03",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2025-05-19",
+          "waybackTimestamp": "20250820142225",
+          "waybackUrl": "https://web.archive.org/web/20250820142225id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        },
+        "blackbodyTempK": {
+          "value": 209.8,
+          "zenodoField": "black_body_temperature",
+          "raw": "209.8",
+          "rawUnit": "K",
+          "unit": "K",
+          "pageDate": "2025-05-19",
+          "waybackTimestamp": "20250820142225",
+          "waybackUrl": "https://web.archive.org/web/20250820142225id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        },
+        "rotationPeriodHrs": {
+          "value": 24.6229,
+          "zenodoField": "sidereal_rotation_period",
+          "raw": "24.6229",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2025-05-19",
+          "waybackTimestamp": "20250820142225",
+          "waybackUrl": "https://web.archive.org/web/20250820142225id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        },
+        "dayLengthHrs": {
+          "value": 24.6597,
+          "zenodoField": "length_of_day",
+          "raw": "24.6597",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2025-05-19",
+          "waybackTimestamp": "20250820142225",
+          "waybackUrl": "https://web.archive.org/web/20250820142225id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        },
+        "obliquityDeg": {
+          "value": 25.19,
+          "zenodoField": "obliquity_to_orbit",
+          "raw": "25.19",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2025-05-19",
+          "waybackTimestamp": "20250820142225",
+          "waybackUrl": "https://web.archive.org/web/20250820142225id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        },
+        "moons": {
+          "value": 2,
+          "zenodoField": "number_of_satellites",
+          "raw": "2",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2025-05-19",
+          "waybackTimestamp": "20250820142225",
+          "waybackUrl": "https://web.archive.org/web/20250820142225id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        },
+        "semimajorAxisKm": {
+          "value": 227956000,
+          "zenodoField": "semimajor_axis",
+          "raw": "227.956",
+          "rawUnit": "10^6 km",
+          "unit": "km",
+          "pageDate": "2025-05-19",
+          "waybackTimestamp": "20250820142225",
+          "waybackUrl": "https://web.archive.org/web/20250820142225id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        },
+        "orbitalPeriodDays": {
+          "value": 686.98,
+          "zenodoField": "sidereal_orbit_period",
+          "raw": "686.980",
+          "rawUnit": "days",
+          "unit": "days",
+          "pageDate": "2025-05-19",
+          "waybackTimestamp": "20250820142225",
+          "waybackUrl": "https://web.archive.org/web/20250820142225id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        },
+        "meanOrbitalVelocityKms": {
+          "value": 24.08,
+          "zenodoField": "mean_orbital_velocity",
+          "raw": "24.08",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2025-05-19",
+          "waybackTimestamp": "20250820142225",
+          "waybackUrl": "https://web.archive.org/web/20250820142225id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        },
+        "orbitEccentricity": {
+          "value": 0.0935,
+          "zenodoField": "orbit_eccentricity",
+          "raw": "0.0935",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2025-05-19",
+          "waybackTimestamp": "20250820142225",
+          "waybackUrl": "https://web.archive.org/web/20250820142225id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        },
+        "orbitInclinationDeg": {
+          "value": 1.848,
+          "zenodoField": "orbit_inclination",
+          "raw": "1.848",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2025-05-19",
+          "waybackTimestamp": "20250820142225",
+          "waybackUrl": "https://web.archive.org/web/20250820142225id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        }
+      },
       "description": "Cold desert world; thin CO2 atmosphere; largest volcano in the solar system."
     },
     {
       "id": "jupiter",
-      "massKg": 1.89813e27, "meanRadiusKm": 69911, "densityKgM3": 1326,
-      "surfaceGravityMs2": 25.92, "escapeVelocityKms": 59.5, "blackbodyTempK": 109.9,
-      "rotationPeriodHrs": 9.925, "dayLengthHrs": 9.9259, "obliquityDeg": 3.13,
-      "moons": 95, "semimajorAxisKm": 7.78479e8, "orbitalPeriodDays": 4332.589,
-      "meanOrbitalVelocityKms": 13.06, "orbitEccentricity": 0.0487, "orbitInclinationDeg": 1.304,
+      "name": "Jupiter",
+      "sheet": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+      "fields": {
+        "massKg": {
+          "value": 1.89813e+27,
+          "zenodoField": "mass",
+          "raw": "1898.13",
+          "rawUnit": "10^24 kg",
+          "unit": "kg",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241004225740",
+          "waybackUrl": "https://web.archive.org/web/20241004225740id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+        },
+        "meanRadiusKm": {
+          "value": 69911,
+          "zenodoField": "volumetric_mean_radius",
+          "raw": "69911",
+          "rawUnit": "km",
+          "unit": "km",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241004225740",
+          "waybackUrl": "https://web.archive.org/web/20241004225740id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+        },
+        "densityKgM3": {
+          "value": 1326,
+          "zenodoField": "mean_density",
+          "raw": "1326",
+          "rawUnit": "kg/m^3",
+          "unit": "kg/m^3",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241004225740",
+          "waybackUrl": "https://web.archive.org/web/20241004225740id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+        },
+        "escapeVelocityKms": {
+          "value": 59.5,
+          "zenodoField": "escape_velocity",
+          "raw": "59.5",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241004225740",
+          "waybackUrl": "https://web.archive.org/web/20241004225740id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+        },
+        "blackbodyTempK": {
+          "value": 109.9,
+          "zenodoField": "black_body_temperature",
+          "raw": "109.9",
+          "rawUnit": "K",
+          "unit": "K",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241004225740",
+          "waybackUrl": "https://web.archive.org/web/20241004225740id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+        },
+        "rotationPeriodHrs": {
+          "value": 9.925,
+          "zenodoField": "sidereal_rotation_period",
+          "raw": "9.9250*",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241004225740",
+          "waybackUrl": "https://web.archive.org/web/20241004225740id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+        },
+        "dayLengthHrs": {
+          "value": 9.9259,
+          "zenodoField": "length_of_day",
+          "raw": "9.9259",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241004225740",
+          "waybackUrl": "https://web.archive.org/web/20241004225740id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+        },
+        "obliquityDeg": {
+          "value": 3.13,
+          "zenodoField": "obliquity_to_orbit",
+          "raw": "3.13",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241004225740",
+          "waybackUrl": "https://web.archive.org/web/20241004225740id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+        },
+        "moons": {
+          "value": 95,
+          "zenodoField": "number_of_satellites",
+          "raw": "95",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241004225740",
+          "waybackUrl": "https://web.archive.org/web/20241004225740id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+        },
+        "semimajorAxisKm": {
+          "value": 778479000,
+          "zenodoField": "semimajor_axis",
+          "raw": "778.479",
+          "rawUnit": "10^6 km",
+          "unit": "km",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241004225740",
+          "waybackUrl": "https://web.archive.org/web/20241004225740id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+        },
+        "orbitalPeriodDays": {
+          "value": 4332.589,
+          "zenodoField": "sidereal_orbit_period",
+          "raw": "4332.589",
+          "rawUnit": "days",
+          "unit": "days",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241004225740",
+          "waybackUrl": "https://web.archive.org/web/20241004225740id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+        },
+        "meanOrbitalVelocityKms": {
+          "value": 13.06,
+          "zenodoField": "mean_orbital_velocity",
+          "raw": "13.06",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241004225740",
+          "waybackUrl": "https://web.archive.org/web/20241004225740id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+        },
+        "orbitEccentricity": {
+          "value": 0.0487,
+          "zenodoField": "orbit_eccentricity",
+          "raw": "0.0487",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241004225740",
+          "waybackUrl": "https://web.archive.org/web/20241004225740id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+        },
+        "orbitInclinationDeg": {
+          "value": 1.304,
+          "zenodoField": "orbit_inclination",
+          "raw": "1.304",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241004225740",
+          "waybackUrl": "https://web.archive.org/web/20241004225740id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+        },
+        "surfaceGravityMs2": {
+          "value": 25.92,
+          "zenodoField": "surface_gravity",
+          "extraction": "raw-html (v1.1.0 JSON parser omits this row)",
+          "raw": "25.92",
+          "rawUnit": "m/s^2",
+          "unit": "m/s^2",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241004225740",
+          "waybackUrl": "https://web.archive.org/web/20241004225740id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+        }
+      },
       "description": "Largest planet; more massive than all others combined; banded storm systems."
     },
     {
       "id": "saturn",
-      "massKg": 5.6832e26, "meanRadiusKm": 58232, "densityKgM3": 687,
-      "surfaceGravityMs2": 11.19, "escapeVelocityKms": 35.5, "blackbodyTempK": 81.0,
-      "rotationPeriodHrs": 10.656, "dayLengthHrs": 10.656, "obliquityDeg": 26.73,
-      "moons": 146, "semimajorAxisKm": 1.432041e9, "orbitalPeriodDays": 10755.699,
-      "meanOrbitalVelocityKms": 9.67, "orbitEccentricity": 0.052, "orbitInclinationDeg": 2.486,
+      "name": "Saturn",
+      "sheet": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+      "fields": {
+        "massKg": {
+          "value": 5.6832000000000005e+26,
+          "zenodoField": "mass",
+          "raw": "568.32",
+          "rawUnit": "10^24 kg",
+          "unit": "kg",
+          "pageDate": "2025-03-18",
+          "waybackTimestamp": "20250821165423",
+          "waybackUrl": "https://web.archive.org/web/20250821165423id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        },
+        "meanRadiusKm": {
+          "value": 58232,
+          "zenodoField": "volumetric_mean_radius",
+          "raw": "58232",
+          "rawUnit": "km",
+          "unit": "km",
+          "pageDate": "2025-03-18",
+          "waybackTimestamp": "20250821165423",
+          "waybackUrl": "https://web.archive.org/web/20250821165423id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        },
+        "densityKgM3": {
+          "value": 687,
+          "zenodoField": "mean_density",
+          "raw": "687",
+          "rawUnit": "kg/m^3",
+          "unit": "kg/m^3",
+          "pageDate": "2025-03-18",
+          "waybackTimestamp": "20250821165423",
+          "waybackUrl": "https://web.archive.org/web/20250821165423id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        },
+        "escapeVelocityKms": {
+          "value": 35.5,
+          "zenodoField": "escape_velocity",
+          "raw": "35.5",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2025-03-18",
+          "waybackTimestamp": "20250821165423",
+          "waybackUrl": "https://web.archive.org/web/20250821165423id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        },
+        "blackbodyTempK": {
+          "value": 81,
+          "zenodoField": "black_body_temperature",
+          "raw": "81.0",
+          "rawUnit": "K",
+          "unit": "K",
+          "pageDate": "2025-03-18",
+          "waybackTimestamp": "20250821165423",
+          "waybackUrl": "https://web.archive.org/web/20250821165423id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        },
+        "rotationPeriodHrs": {
+          "value": 10.656,
+          "zenodoField": "sidereal_rotation_period",
+          "raw": "10.656*",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2025-03-18",
+          "waybackTimestamp": "20250821165423",
+          "waybackUrl": "https://web.archive.org/web/20250821165423id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        },
+        "dayLengthHrs": {
+          "value": 10.656,
+          "zenodoField": "length_of_day",
+          "raw": "10.656",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2025-03-18",
+          "waybackTimestamp": "20250821165423",
+          "waybackUrl": "https://web.archive.org/web/20250821165423id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        },
+        "obliquityDeg": {
+          "value": 26.73,
+          "zenodoField": "obliquity_to_orbit",
+          "raw": "26.73",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2025-03-18",
+          "waybackTimestamp": "20250821165423",
+          "waybackUrl": "https://web.archive.org/web/20250821165423id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        },
+        "moons": {
+          "value": 274,
+          "zenodoField": "number_of_satellites",
+          "raw": "274",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2025-03-18",
+          "waybackTimestamp": "20250821165423",
+          "waybackUrl": "https://web.archive.org/web/20250821165423id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        },
+        "semimajorAxisKm": {
+          "value": 1432041000,
+          "zenodoField": "semimajor_axis",
+          "raw": "1432.041",
+          "rawUnit": "10^6 km",
+          "unit": "km",
+          "pageDate": "2025-03-18",
+          "waybackTimestamp": "20250821165423",
+          "waybackUrl": "https://web.archive.org/web/20250821165423id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        },
+        "orbitalPeriodDays": {
+          "value": 10755.699,
+          "zenodoField": "sidereal_orbit_period",
+          "raw": "10755.699",
+          "rawUnit": "days",
+          "unit": "days",
+          "pageDate": "2025-03-18",
+          "waybackTimestamp": "20250821165423",
+          "waybackUrl": "https://web.archive.org/web/20250821165423id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        },
+        "meanOrbitalVelocityKms": {
+          "value": 9.67,
+          "zenodoField": "mean_orbital_velocity",
+          "raw": "9.67",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2025-03-18",
+          "waybackTimestamp": "20250821165423",
+          "waybackUrl": "https://web.archive.org/web/20250821165423id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        },
+        "orbitEccentricity": {
+          "value": 0.052,
+          "zenodoField": "orbit_eccentricity",
+          "raw": "0.0520",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2025-03-18",
+          "waybackTimestamp": "20250821165423",
+          "waybackUrl": "https://web.archive.org/web/20250821165423id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        },
+        "orbitInclinationDeg": {
+          "value": 2.486,
+          "zenodoField": "orbit_inclination",
+          "raw": "2.486",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2025-03-18",
+          "waybackTimestamp": "20250821165423",
+          "waybackUrl": "https://web.archive.org/web/20250821165423id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        },
+        "surfaceGravityMs2": {
+          "value": 11.19,
+          "zenodoField": "surface_gravity",
+          "extraction": "raw-html (v1.1.0 JSON parser omits this row)",
+          "raw": "11.19",
+          "rawUnit": "m/s^2",
+          "unit": "m/s^2",
+          "pageDate": "2025-03-18",
+          "waybackTimestamp": "20250821165423",
+          "waybackUrl": "https://web.archive.org/web/20250821165423id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        }
+      },
       "description": "Less dense than water; enigmatic ring system of ice and rock."
     },
     {
       "id": "uranus",
-      "massKg": 8.6811e25, "meanRadiusKm": 25362, "densityKgM3": 1270,
-      "surfaceGravityMs2": 9.01, "escapeVelocityKms": 21.3, "blackbodyTempK": 58.1,
-      "rotationPeriodHrs": -17.24, "dayLengthHrs": 17.24, "obliquityDeg": 97.77,
-      "moons": 28, "semimajorAxisKm": 2.867043e9, "orbitalPeriodDays": 30685.4,
-      "meanOrbitalVelocityKms": 6.79, "orbitEccentricity": 0.0469, "orbitInclinationDeg": 0.77,
+      "name": "Uranus",
+      "sheet": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+      "fields": {
+        "massKg": {
+          "value": 8.6811e+25,
+          "zenodoField": "mass",
+          "raw": "86.811",
+          "rawUnit": "10^24 kg",
+          "unit": "kg",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241007091728",
+          "waybackUrl": "https://web.archive.org/web/20241007091728id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+        },
+        "meanRadiusKm": {
+          "value": 25362,
+          "zenodoField": "volumetric_mean_radius",
+          "raw": "25362",
+          "rawUnit": "km",
+          "unit": "km",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241007091728",
+          "waybackUrl": "https://web.archive.org/web/20241007091728id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+        },
+        "densityKgM3": {
+          "value": 1270,
+          "zenodoField": "mean_density",
+          "raw": "1270",
+          "rawUnit": "kg/m^3",
+          "unit": "kg/m^3",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241007091728",
+          "waybackUrl": "https://web.archive.org/web/20241007091728id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+        },
+        "escapeVelocityKms": {
+          "value": 21.3,
+          "zenodoField": "escape_velocity",
+          "raw": "21.3",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241007091728",
+          "waybackUrl": "https://web.archive.org/web/20241007091728id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+        },
+        "blackbodyTempK": {
+          "value": 58.1,
+          "zenodoField": "black_body_temperature",
+          "raw": "58.1",
+          "rawUnit": "K",
+          "unit": "K",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241007091728",
+          "waybackUrl": "https://web.archive.org/web/20241007091728id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+        },
+        "rotationPeriodHrs": {
+          "value": -17.24,
+          "zenodoField": "sidereal_rotation_period",
+          "raw": "-17.24*",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241007091728",
+          "waybackUrl": "https://web.archive.org/web/20241007091728id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+        },
+        "dayLengthHrs": {
+          "value": 17.24,
+          "zenodoField": "length_of_day",
+          "raw": "17.24",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241007091728",
+          "waybackUrl": "https://web.archive.org/web/20241007091728id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+        },
+        "obliquityDeg": {
+          "value": 97.77,
+          "zenodoField": "obliquity_to_orbit",
+          "raw": "97.77",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241007091728",
+          "waybackUrl": "https://web.archive.org/web/20241007091728id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+        },
+        "moons": {
+          "value": 28,
+          "zenodoField": "number_of_satellites",
+          "raw": "28",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241007091728",
+          "waybackUrl": "https://web.archive.org/web/20241007091728id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+        },
+        "semimajorAxisKm": {
+          "value": 2867043000,
+          "zenodoField": "semimajor_axis",
+          "raw": "2867.043",
+          "rawUnit": "10^6 km",
+          "unit": "km",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241007091728",
+          "waybackUrl": "https://web.archive.org/web/20241007091728id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+        },
+        "orbitalPeriodDays": {
+          "value": 30685.4,
+          "zenodoField": "sidereal_orbit_period",
+          "raw": "30685.400",
+          "rawUnit": "days",
+          "unit": "days",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241007091728",
+          "waybackUrl": "https://web.archive.org/web/20241007091728id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+        },
+        "meanOrbitalVelocityKms": {
+          "value": 6.79,
+          "zenodoField": "mean_orbital_velocity",
+          "raw": "6.79",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241007091728",
+          "waybackUrl": "https://web.archive.org/web/20241007091728id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+        },
+        "orbitEccentricity": {
+          "value": 0.0469,
+          "zenodoField": "orbit_eccentricity",
+          "raw": "0.0469",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241007091728",
+          "waybackUrl": "https://web.archive.org/web/20241007091728id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+        },
+        "orbitInclinationDeg": {
+          "value": 0.77,
+          "zenodoField": "orbit_inclination",
+          "raw": "0.770",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241007091728",
+          "waybackUrl": "https://web.archive.org/web/20241007091728id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+        },
+        "surfaceGravityMs2": {
+          "value": 9.01,
+          "zenodoField": "surface_gravity",
+          "extraction": "raw-html (v1.1.0 JSON parser omits this row)",
+          "raw": "9.01",
+          "rawUnit": "m/s^2",
+          "unit": "m/s^2",
+          "pageDate": "2024-10-02",
+          "waybackTimestamp": "20241007091728",
+          "waybackUrl": "https://web.archive.org/web/20241007091728id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+        }
+      },
       "description": "Ice giant tipped on its side; rotates almost perpendicular to its orbit."
     },
     {
       "id": "neptune",
-      "massKg": 1.02409e26, "meanRadiusKm": 24622, "densityKgM3": 1638,
-      "surfaceGravityMs2": 11.27, "escapeVelocityKms": 23.5, "blackbodyTempK": 46.6,
-      "rotationPeriodHrs": 16.11, "dayLengthHrs": 16.11, "obliquityDeg": 28.32,
-      "moons": 16, "semimajorAxisKm": 4.514953e9, "orbitalPeriodDays": 60189.018,
-      "meanOrbitalVelocityKms": 5.45, "orbitEccentricity": 0.0097, "orbitInclinationDeg": 1.77,
+      "name": "Neptune",
+      "sheet": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+      "fields": {
+        "massKg": {
+          "value": 1.02409e+26,
+          "zenodoField": "mass",
+          "raw": "102.409",
+          "rawUnit": "10^24 kg",
+          "unit": "kg",
+          "pageDate": "2024-10-03",
+          "waybackTimestamp": "20241006132807",
+          "waybackUrl": "https://web.archive.org/web/20241006132807id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+        },
+        "meanRadiusKm": {
+          "value": 24622,
+          "zenodoField": "volumetric_mean_radius",
+          "raw": "24622",
+          "rawUnit": "km",
+          "unit": "km",
+          "pageDate": "2024-10-03",
+          "waybackTimestamp": "20241006132807",
+          "waybackUrl": "https://web.archive.org/web/20241006132807id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+        },
+        "densityKgM3": {
+          "value": 1638,
+          "zenodoField": "mean_density",
+          "raw": "1638",
+          "rawUnit": "kg/m^3",
+          "unit": "kg/m^3",
+          "pageDate": "2024-10-03",
+          "waybackTimestamp": "20241006132807",
+          "waybackUrl": "https://web.archive.org/web/20241006132807id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+        },
+        "escapeVelocityKms": {
+          "value": 23.5,
+          "zenodoField": "escape_velocity",
+          "raw": "23.5",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2024-10-03",
+          "waybackTimestamp": "20241006132807",
+          "waybackUrl": "https://web.archive.org/web/20241006132807id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+        },
+        "blackbodyTempK": {
+          "value": 46.6,
+          "zenodoField": "black_body_temperature",
+          "raw": "46.6",
+          "rawUnit": "K",
+          "unit": "K",
+          "pageDate": "2024-10-03",
+          "waybackTimestamp": "20241006132807",
+          "waybackUrl": "https://web.archive.org/web/20241006132807id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+        },
+        "rotationPeriodHrs": {
+          "value": 16.11,
+          "zenodoField": "sidereal_rotation_period",
+          "raw": "16.11*",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2024-10-03",
+          "waybackTimestamp": "20241006132807",
+          "waybackUrl": "https://web.archive.org/web/20241006132807id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+        },
+        "dayLengthHrs": {
+          "value": 16.11,
+          "zenodoField": "length_of_day",
+          "raw": "16.11",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2024-10-03",
+          "waybackTimestamp": "20241006132807",
+          "waybackUrl": "https://web.archive.org/web/20241006132807id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+        },
+        "obliquityDeg": {
+          "value": 28.32,
+          "zenodoField": "obliquity_to_orbit",
+          "raw": "28.32",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2024-10-03",
+          "waybackTimestamp": "20241006132807",
+          "waybackUrl": "https://web.archive.org/web/20241006132807id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+        },
+        "moons": {
+          "value": 16,
+          "zenodoField": "number_of_satellites",
+          "raw": "16",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2024-10-03",
+          "waybackTimestamp": "20241006132807",
+          "waybackUrl": "https://web.archive.org/web/20241006132807id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+        },
+        "semimajorAxisKm": {
+          "value": 4514953000,
+          "zenodoField": "semimajor_axis",
+          "raw": "4514.953",
+          "rawUnit": "10^6 km",
+          "unit": "km",
+          "pageDate": "2024-10-03",
+          "waybackTimestamp": "20241006132807",
+          "waybackUrl": "https://web.archive.org/web/20241006132807id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+        },
+        "orbitalPeriodDays": {
+          "value": 60189.018,
+          "zenodoField": "sidereal_orbit_period",
+          "raw": "60189.018",
+          "rawUnit": "days",
+          "unit": "days",
+          "pageDate": "2024-10-03",
+          "waybackTimestamp": "20241006132807",
+          "waybackUrl": "https://web.archive.org/web/20241006132807id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+        },
+        "meanOrbitalVelocityKms": {
+          "value": 5.45,
+          "zenodoField": "mean_orbital_velocity",
+          "raw": "5.45",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2024-10-03",
+          "waybackTimestamp": "20241006132807",
+          "waybackUrl": "https://web.archive.org/web/20241006132807id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+        },
+        "orbitEccentricity": {
+          "value": 0.0097,
+          "zenodoField": "orbit_eccentricity",
+          "raw": "0.0097",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2024-10-03",
+          "waybackTimestamp": "20241006132807",
+          "waybackUrl": "https://web.archive.org/web/20241006132807id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+        },
+        "orbitInclinationDeg": {
+          "value": 1.77,
+          "zenodoField": "orbit_inclination",
+          "raw": "1.770",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2024-10-03",
+          "waybackTimestamp": "20241006132807",
+          "waybackUrl": "https://web.archive.org/web/20241006132807id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+        },
+        "surfaceGravityMs2": {
+          "value": 11.27,
+          "zenodoField": "surface_gravity",
+          "extraction": "raw-html (v1.1.0 JSON parser omits this row)",
+          "raw": "11.27",
+          "rawUnit": "m/s^2",
+          "unit": "m/s^2",
+          "pageDate": "2024-10-03",
+          "waybackTimestamp": "20241006132807",
+          "waybackUrl": "https://web.archive.org/web/20241006132807id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+        }
+      },
       "description": "Windiest world; supersonic storms; faint rings; captured-energy ice giant."
+    },
+    {
+      "id": "sun",
+      "name": "Sun",
+      "sheet": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+      "fields": {
+        "massKg": {
+          "value": 1.9884e+30,
+          "zenodoField": "mass",
+          "raw": "1988400.",
+          "rawUnit": "10^24 kg",
+          "unit": "kg",
+          "pageDate": "2024-05-09",
+          "waybackTimestamp": "20250821013849",
+          "waybackUrl": "https://web.archive.org/web/20250821013849id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+        },
+        "meanRadiusKm": {
+          "value": 695700,
+          "zenodoField": "volumetric_mean_radius",
+          "raw": "695700.",
+          "rawUnit": "km",
+          "unit": "km",
+          "pageDate": "2024-05-09",
+          "waybackTimestamp": "20250821013849",
+          "waybackUrl": "https://web.archive.org/web/20250821013849id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+        },
+        "densityKgM3": {
+          "value": 1408,
+          "zenodoField": "mean_density",
+          "raw": "1408.",
+          "rawUnit": "kg/m^3",
+          "unit": "kg/m^3",
+          "pageDate": "2024-05-09",
+          "waybackTimestamp": "20250821013849",
+          "waybackUrl": "https://web.archive.org/web/20250821013849id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+        },
+        "surfaceGravityMs2": {
+          "value": 274,
+          "zenodoField": "surface_gravity",
+          "raw": "274.0",
+          "rawUnit": "m/s^2",
+          "unit": "m/s^2",
+          "pageDate": "2024-05-09",
+          "waybackTimestamp": "20250821013849",
+          "waybackUrl": "https://web.archive.org/web/20250821013849id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+        },
+        "escapeVelocityKms": {
+          "value": 617.6,
+          "zenodoField": "escape_velocity",
+          "raw": "617.6",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2024-05-09",
+          "waybackTimestamp": "20250821013849",
+          "waybackUrl": "https://web.archive.org/web/20250821013849id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+        }
+      }
+    },
+    {
+      "id": "moon",
+      "name": "Moon",
+      "sheet": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+      "fields": {
+        "massKg": {
+          "value": 7.3459999999999995e+22,
+          "zenodoField": "mass",
+          "raw": "0.07346",
+          "rawUnit": "10^24 kg",
+          "unit": "kg",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250818154127",
+          "waybackUrl": "https://web.archive.org/web/20250818154127id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        },
+        "meanRadiusKm": {
+          "value": 1737.4,
+          "zenodoField": "volumetric_mean_radius",
+          "raw": "1737.4",
+          "rawUnit": "km",
+          "unit": "km",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250818154127",
+          "waybackUrl": "https://web.archive.org/web/20250818154127id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        },
+        "densityKgM3": {
+          "value": 3344,
+          "zenodoField": "mean_density",
+          "raw": "3344",
+          "rawUnit": "kg/m^3",
+          "unit": "kg/m^3",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250818154127",
+          "waybackUrl": "https://web.archive.org/web/20250818154127id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        },
+        "surfaceGravityMs2": {
+          "value": 1.62,
+          "zenodoField": "surface_gravity",
+          "raw": "1.62",
+          "rawUnit": "m/s^2",
+          "unit": "m/s^2",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250818154127",
+          "waybackUrl": "https://web.archive.org/web/20250818154127id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        },
+        "escapeVelocityKms": {
+          "value": 2.38,
+          "zenodoField": "escape_velocity",
+          "raw": "2.38",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250818154127",
+          "waybackUrl": "https://web.archive.org/web/20250818154127id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        },
+        "blackbodyTempK": {
+          "value": 270.4,
+          "zenodoField": "black_body_temperature",
+          "raw": "270.4",
+          "rawUnit": "K",
+          "unit": "K",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250818154127",
+          "waybackUrl": "https://web.archive.org/web/20250818154127id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        },
+        "rotationPeriodHrs": {
+          "value": 655.72,
+          "zenodoField": "sidereal_rotation_period",
+          "raw": "655.720",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250818154127",
+          "waybackUrl": "https://web.archive.org/web/20250818154127id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        },
+        "obliquityDeg": {
+          "value": 6.68,
+          "zenodoField": "obliquity_to_orbit",
+          "raw": "6.68",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250818154127",
+          "waybackUrl": "https://web.archive.org/web/20250818154127id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        },
+        "semimajorAxisKm": {
+          "value": 384400,
+          "zenodoField": "semimajor_axis",
+          "raw": "0.3844",
+          "rawUnit": "10^6 km",
+          "unit": "km",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250818154127",
+          "waybackUrl": "https://web.archive.org/web/20250818154127id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        },
+        "meanOrbitalVelocityKms": {
+          "value": 1.022,
+          "zenodoField": "mean_orbital_velocity",
+          "raw": "1.022",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250818154127",
+          "waybackUrl": "https://web.archive.org/web/20250818154127id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        },
+        "orbitEccentricity": {
+          "value": 0.0549,
+          "zenodoField": "orbit_eccentricity",
+          "raw": "0.0549",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250818154127",
+          "waybackUrl": "https://web.archive.org/web/20250818154127id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        }
+      }
+    },
+    {
+      "id": "pluto",
+      "name": "Pluto",
+      "sheet": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html",
+      "fields": {
+        "massKg": {
+          "value": 1.303e+22,
+          "zenodoField": "mass",
+          "raw": "0.01303",
+          "rawUnit": "10^24 kg",
+          "unit": "kg",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171746",
+          "waybackUrl": "https://web.archive.org/web/20250820171746id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+        },
+        "meanRadiusKm": {
+          "value": 1188,
+          "zenodoField": "volumetric_mean_radius",
+          "raw": "1188",
+          "rawUnit": "km",
+          "unit": "km",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171746",
+          "waybackUrl": "https://web.archive.org/web/20250820171746id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+        },
+        "densityKgM3": {
+          "value": 1854,
+          "zenodoField": "mean_density",
+          "raw": "1854",
+          "rawUnit": "kg/m^3",
+          "unit": "kg/m^3",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171746",
+          "waybackUrl": "https://web.archive.org/web/20250820171746id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+        },
+        "surfaceGravityMs2": {
+          "value": 0.62,
+          "zenodoField": "surface_gravity",
+          "raw": "0.62",
+          "rawUnit": "m/s^2",
+          "unit": "m/s^2",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171746",
+          "waybackUrl": "https://web.archive.org/web/20250820171746id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+        },
+        "escapeVelocityKms": {
+          "value": 1.21,
+          "zenodoField": "escape_velocity",
+          "raw": "1.21",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171746",
+          "waybackUrl": "https://web.archive.org/web/20250820171746id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+        },
+        "blackbodyTempK": {
+          "value": 37.5,
+          "zenodoField": "black_body_temperature",
+          "raw": "37.5",
+          "rawUnit": "K",
+          "unit": "K",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171746",
+          "waybackUrl": "https://web.archive.org/web/20250820171746id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+        },
+        "rotationPeriodHrs": {
+          "value": -153.2928,
+          "zenodoField": "sidereal_rotation_period",
+          "raw": "-153.2928",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171746",
+          "waybackUrl": "https://web.archive.org/web/20250820171746id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+        },
+        "dayLengthHrs": {
+          "value": 153.282,
+          "zenodoField": "length_of_day",
+          "raw": "153.2820",
+          "rawUnit": "hrs",
+          "unit": "hrs",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171746",
+          "waybackUrl": "https://web.archive.org/web/20250820171746id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+        },
+        "obliquityDeg": {
+          "value": 119.51,
+          "zenodoField": "obliquity_to_orbit",
+          "raw": "119.51",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171746",
+          "waybackUrl": "https://web.archive.org/web/20250820171746id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+        },
+        "moons": {
+          "value": 5,
+          "zenodoField": "number_of_satellites",
+          "raw": "5",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171746",
+          "waybackUrl": "https://web.archive.org/web/20250820171746id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+        },
+        "semimajorAxisKm": {
+          "value": 5869656000,
+          "zenodoField": "semimajor_axis",
+          "raw": "5869.656",
+          "rawUnit": "10^6 km",
+          "unit": "km",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171746",
+          "waybackUrl": "https://web.archive.org/web/20250820171746id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+        },
+        "orbitalPeriodDays": {
+          "value": 90560,
+          "zenodoField": "sidereal_orbit_period",
+          "raw": "90560",
+          "rawUnit": "days",
+          "unit": "days",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171746",
+          "waybackUrl": "https://web.archive.org/web/20250820171746id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+        },
+        "meanOrbitalVelocityKms": {
+          "value": 4.64,
+          "zenodoField": "mean_orbital_velocity",
+          "raw": "4.64",
+          "rawUnit": "km/s",
+          "unit": "km/s",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171746",
+          "waybackUrl": "https://web.archive.org/web/20250820171746id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+        },
+        "orbitEccentricity": {
+          "value": 0.2444,
+          "zenodoField": "orbit_eccentricity",
+          "raw": "0.2444",
+          "rawUnit": null,
+          "unit": null,
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171746",
+          "waybackUrl": "https://web.archive.org/web/20250820171746id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+        },
+        "orbitInclinationDeg": {
+          "value": 17.16,
+          "zenodoField": "orbit_inclination",
+          "raw": "17.16",
+          "rawUnit": "deg",
+          "unit": "deg",
+          "pageDate": "2024-01-11",
+          "waybackTimestamp": "20250820171746",
+          "waybackUrl": "https://web.archive.org/web/20250820171746id_/https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+        }
+      }
     }
   ]
 }

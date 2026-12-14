@@ -32,6 +32,36 @@ export interface Facts {
   description: string;
 }
 
+/** One script-extracted fact value with per-field provenance (facts.json). */
+export interface FactField {
+  value: number;
+  zenodoField: string;
+  raw: string;
+  rawUnit: string | null;
+  unit: string | null;
+  pageDate: string;
+  waybackTimestamp: string;
+  waybackUrl: string;
+  extraction?: string; // set when recovered from raw HTML (parser gap)
+}
+
+export interface RawFactsBody {
+  id: string;
+  name: string;
+  sheet: string;
+  fields: Record<string, FactField>;
+  description?: string;
+}
+
+/** All bodies in facts.json, including sun/moon/pluto (partial field sets). */
+export const rawFacts: RawFactsBody[] = factsData.bodies as RawFactsBody[];
+export const rawFactsById = new Map(rawFacts.map((b) => [b.id, b]));
+
+/** Raw fact value for any body (null when the sheet lacks the field). */
+export function factValue(id: string, field: string): number | null {
+  return rawFactsById.get(id)?.fields[field]?.value ?? null;
+}
+
 const AU_KM = 1.495978707e8;
 
 export const validRange = elementsData._source.validRange as {
@@ -43,7 +73,28 @@ export const bodies: BodyDef[] = (elementsData.bodies as (Elements & { id: strin
   (b) => ({ id: b.id, name: b.name, el: b })
 );
 
-export const facts: Facts[] = factsData.bodies as Facts[];
+/** Flat fact fields for the 8 planets (panel + scale tools consume these). */
+const FLAT_FACT_FIELDS = [
+  "massKg", "meanRadiusKm", "densityKgM3", "surfaceGravityMs2", "escapeVelocityKms",
+  "blackbodyTempK", "rotationPeriodHrs", "dayLengthHrs", "obliquityDeg", "moons",
+  "semimajorAxisKm", "orbitalPeriodDays", "meanOrbitalVelocityKms", "orbitEccentricity",
+  "orbitInclinationDeg",
+] as const;
+
+/**
+ * Flat planet facts, flattened from the nested facts.json (Zenodo-derived).
+ * Only bodies carrying every field are included — sun/moon/pluto have partial
+ * sheets and are read via rawFacts/factValue instead.
+ */
+export const facts: Facts[] = rawFacts
+  .filter((b) => FLAT_FACT_FIELDS.every((k) => typeof b.fields[k]?.value === "number"))
+  .map((b) => {
+    const out = { id: b.id, description: b.description ?? "" } as Facts;
+    for (const k of FLAT_FACT_FIELDS) {
+      (out as unknown as Record<string, number>)[k] = b.fields[k].value;
+    }
+    return out;
+  });
 
 export function bodyById(id: string): BodyDef {
   const b = bodies.find((x) => x.id === id);
