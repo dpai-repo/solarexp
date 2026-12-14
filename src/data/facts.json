@@ -1,0 +1,82 @@
+{
+  "_source": {
+    "name": "NASA NSSDCA Planetary Fact Sheets",
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+    "retrieved": "2026-12-13",
+    "note": "Canonical URLs unreachable from build environment; values transcribed from archived copies (web.archive.org snapshots of the same pages) on 2026-12-13. Re-verify against canonical pages when network permits."
+  },
+  "bodies": [
+    {
+      "id": "mercury",
+      "massKg": 3.301e23, "meanRadiusKm": 2439.7, "densityKgM3": 5429,
+      "surfaceGravityMs2": 3.7, "escapeVelocityKms": 4.3, "blackbodyTempK": 439.6,
+      "rotationPeriodHrs": 1407.6, "dayLengthHrs": 4222.6, "obliquityDeg": 0.034,
+      "moons": 0, "semimajorAxisKm": 5.7909e7, "orbitalPeriodDays": 87.969,
+      "meanOrbitalVelocityKms": 47.36, "orbitEccentricity": 0.2056, "orbitInclinationDeg": 7.004,
+      "description": "Smallest planet; most eccentric orbit; virtually no atmosphere."
+    },
+    {
+      "id": "venus",
+      "massKg": 4.8673e24, "meanRadiusKm": 6051.8, "densityKgM3": 5243,
+      "surfaceGravityMs2": 8.87, "escapeVelocityKms": 10.36, "blackbodyTempK": 226.6,
+      "rotationPeriodHrs": -5832.6, "dayLengthHrs": 2802.0, "obliquityDeg": 177.36,
+      "moons": 0, "semimajorAxisKm": 1.0821e8, "orbitalPeriodDays": 224.701,
+      "meanOrbitalVelocityKms": 35.02, "orbitEccentricity": 0.0068, "orbitInclinationDeg": 3.395,
+      "description": "Nearly Earth-sized twin; retrograde spin; runaway greenhouse atmosphere."
+    },
+    {
+      "id": "earth",
+      "massKg": 5.9722e24, "meanRadiusKm": 6371.0, "densityKgM3": 5513,
+      "surfaceGravityMs2": 9.82, "escapeVelocityKms": 11.186, "blackbodyTempK": 254.0,
+      "rotationPeriodHrs": 23.9345, "dayLengthHrs": 24.0, "obliquityDeg": 23.44,
+      "moons": 1, "semimajorAxisKm": 1.49598e8, "orbitalPeriodDays": 365.256,
+      "meanOrbitalVelocityKms": 29.78, "orbitEccentricity": 0.0167, "orbitInclinationDeg": 0.0,
+      "description": "Densest planet; only known world with liquid surface water and life."
+    },
+    {
+      "id": "mars",
+      "massKg": 6.4169e23, "meanRadiusKm": 3389.5, "densityKgM3": 3934,
+      "surfaceGravityMs2": 3.73, "escapeVelocityKms": 5.03, "blackbodyTempK": 209.8,
+      "rotationPeriodHrs": 24.6229, "dayLengthHrs": 24.6597, "obliquityDeg": 25.19,
+      "moons": 2, "semimajorAxisKm": 2.27956e8, "orbitalPeriodDays": 686.98,
+      "meanOrbitalVelocityKms": 24.08, "orbitEccentricity": 0.0935, "orbitInclinationDeg": 1.848,
+      "description": "Cold desert world; thin CO2 atmosphere; largest volcano in the solar system."
+    },
+    {
+      "id": "jupiter",
+      "massKg": 1.89813e27, "meanRadiusKm": 69911, "densityKgM3": 1326,
+      "surfaceGravityMs2": 25.92, "escapeVelocityKms": 59.5, "blackbodyTempK": 109.9,
+      "rotationPeriodHrs": 9.925, "dayLengthHrs": 9.9259, "obliquityDeg": 3.13,
+      "moons": 95, "semimajorAxisKm": 7.78479e8, "orbitalPeriodDays": 4332.589,
+      "meanOrbitalVelocityKms": 13.06, "orbitEccentricity": 0.0487, "orbitInclinationDeg": 1.304,
+      "description": "Largest planet; more massive than all others combined; banded storm systems."
+    },
+    {
+      "id": "saturn",
+      "massKg": 5.6832e26, "meanRadiusKm": 58232, "densityKgM3": 687,
+      "surfaceGravityMs2": 11.19, "escapeVelocityKms": 35.5, "blackbodyTempK": 81.0,
+      "rotationPeriodHrs": 10.656, "dayLengthHrs": 10.656, "obliquityDeg": 26.73,
+      "moons": 146, "semimajorAxisKm": 1.432041e9, "orbitalPeriodDays": 10755.699,
+      "meanOrbitalVelocityKms": 9.67, "orbitEccentricity": 0.052, "orbitInclinationDeg": 2.486,
+      "description": "Less dense than water; enigmatic ring system of ice and rock."
+    },
+    {
+      "id": "uranus",
+      "massKg": 8.6811e25, "meanRadiusKm": 25362, "densityKgM3": 1270,
+      "surfaceGravityMs2": 9.01, "escapeVelocityKms": 21.3, "blackbodyTempK": 58.1,
+      "rotationPeriodHrs": -17.24, "dayLengthHrs": 17.24, "obliquityDeg": 97.77,
+      "moons": 28, "semimajorAxisKm": 2.867043e9, "orbitalPeriodDays": 30685.4,
+      "meanOrbitalVelocityKms": 6.79, "orbitEccentricity": 0.0469, "orbitInclinationDeg": 0.77,
+      "description": "Ice giant tipped on its side; rotates almost perpendicular to its orbit."
+    },
+    {
+      "id": "neptune",
+      "massKg": 1.02409e26, "meanRadiusKm": 24622, "densityKgM3": 1638,
+      "surfaceGravityMs2": 11.27, "escapeVelocityKms": 23.5, "blackbodyTempK": 46.6,
+      "rotationPeriodHrs": 16.11, "dayLengthHrs": 16.11, "obliquityDeg": 28.32,
+      "moons": 16, "semimajorAxisKm": 4.514953e9, "orbitalPeriodDays": 60189.018,
+      "meanOrbitalVelocityKms": 5.45, "orbitEccentricity": 0.0097, "orbitInclinationDeg": 1.77,
+      "description": "Windiest world; supersonic storms; faint rings; captured-energy ice giant."
+    }
+  ]
+}

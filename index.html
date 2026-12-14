@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Solar System Explorer</title>
+  <meta name="description" content="Educational 3D solar system explorer with accurate heliocentric positions from JPL data." />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="3D solar system view"></canvas>
+
+    <header id="topbar">
+      <h1>Solar System Explorer</h1>
+      <div class="topbar-actions">
+        <button id="btn-earthview" class="toggle" aria-pressed="false" title="Pin camera to Earth">Earth view</button>
+        <button id="btn-truescale" class="toggle" aria-pressed="false" title="Show bodies at true size relative to orbit distances">True scale</button>
+        <button id="btn-about" class="toggle" title="About this model">About</button>
+      </div>
+    </header>
+
+    <div id="labels" aria-hidden="true"></div>
+
+    <div id="events" role="status" aria-live="polite"></div>
+
+    <footer id="transport">
+      <div class="transport-row">
+        <input type="date" id="date" aria-label="Simulation date" />
+        <button id="btn-back" title="Step back 1 day" aria-label="Step back one day">⏴</button>
+        <button id="btn-play" title="Play / pause" aria-label="Play or pause">⏸</button>
+        <button id="btn-fwd" title="Step forward 1 day" aria-label="Step forward one day">⏵</button>
+        <select id="speed" aria-label="Simulation speed">
+          <option value="0">Real time</option>
+          <option value="3600">1 hour / sec</option>
+          <option value="86400" selected>1 day / sec</option>
+          <option value="604800">1 week / sec</option>
+          <option value="2592000">30 days / sec</option>
+          <option value="31557600">1 year / sec</option>
+        </select>
+        <button id="btn-now" title="Jump to now">Now</button>
+      </div>
+      <div id="range-warning" hidden>Selected date is outside the model's valid range (1800–2050).</div>
+    </footer>
+
+    <aside id="panel" hidden aria-label="Planet information">
+      <button id="panel-close" aria-label="Close panel">×</button>
+      <h2 id="panel-name"></h2>
+      <p id="panel-desc"></p>
+      <dl id="panel-facts"></dl>
+      <p id="panel-live" class="live"></p>
+      <p class="panel-source" id="panel-source"></p>
+    </aside>
+
+    <dialog id="about">
+      <h2>About this model</h2>
+      <div id="about-body"></div>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
