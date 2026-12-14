@@ -12,6 +12,7 @@ import { bodies, facts, orbitPath, SUN_RADIUS_KM, auToKm } from "./model";
 import type { Vec3 } from "./kepler";
 
 const AU_KM = auToKm;
+const MOON_RADIUS_KM = 1737.4; // NASA planetary fact sheet
 const TEX: Record<string, string> = {
   mercury: "textures/2k_mercury.jpg",
   venus: "textures/2k_venus_atmosphere.jpg",
@@ -146,9 +147,8 @@ export async function createScene(canvas: HTMLCanvasElement): Promise<SceneHandl
   }
 
   // Moon: circular mean-motion orbit around Earth (approximate; disclosed in About)
-  const moonF = { meanRadiusKm: 1737.4 };
   const moonMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(decorativeRadius(moonF.meanRadiusKm), 24, 16),
+    new THREE.SphereGeometry(decorativeRadius(MOON_RADIUS_KM), 24, 16),
     new THREE.MeshStandardMaterial({ map: await loader.loadAsync(TEX.moon).catch(() => null), roughness: 1 })
   );
   moonMesh.name = "moon";
@@ -174,6 +174,13 @@ export async function createScene(canvas: HTMLCanvasElement): Promise<SceneHandl
     const sr = trueScale ? SUN_RADIUS_KM / AU_KM : decorativeRadius(SUN_RADIUS_KM);
     sunMesh.geometry.dispose();
     sunMesh.geometry = new THREE.SphereGeometry(sr, 48, 32);
+    // The Moon must be rebuilt too: keeping its decorative radius (~0.0013 AU)
+    // while main.ts snaps the separation to the true 0.00257 AU would let it
+    // engulf Earth. Mesh scales are reset to 1 by main.ts's clamp in both
+    // directions (it early-returns on trueScale), so geometry is the only fix.
+    const mr = trueScale ? MOON_RADIUS_KM / AU_KM : decorativeRadius(MOON_RADIUS_KM);
+    moonMesh.geometry.dispose();
+    moonMesh.geometry = new THREE.SphereGeometry(mr, 24, 16);
   }
 
   const raycaster = new THREE.Raycaster();

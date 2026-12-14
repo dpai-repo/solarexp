@@ -1,3 +1,4 @@
+import * as THREE from "three";
 import { createScene, eclToThree, type SceneHandles } from "./scene";
 import { SimClock } from "./time";
 import { bodies, facts, position, auToKm } from "./model";
@@ -15,6 +16,9 @@ let earthView = false;
 let followId: string | null = null;
 let selectedId: string | null = null;
 let trueScale = false;
+// Opt-in diagnostic hook: mirrors camera state into document.title so the
+// Earth-View framing can be verified headlessly (--dump-dom). Gated off by default.
+const DEBUG = new URLSearchParams(location.search).get("debug") === "1";
 
 // ---- labels ----
 const labelLayer = $("labels");
@@ -44,10 +48,12 @@ function updateLabels() {
     const s = screen.get(id);
     if (!s) continue;
     let y = s.y;
-    // Keep the Moon label readable when the Earth–Moon pair is closer than a label.
+    // Keep the Moon label readable when the Earth–Moon pair is closer than a
+    // label: applies both at the decorative 0.06 AU separation (zoomed out)
+    // and at true scale (0.00257 AU, sub-pixel — both labels stack).
     if (id === "moon") {
       const e = screen.get("earth");
-      if (e && Math.hypot(s.x - e.x, s.y - e.y) < 48) y += 18;
+      if (e && Math.hypot(s.x - e.x, s.y - e.y) < 56) y += 22;
     }
     el.style.left = `${s.x}px`;
     el.style.top = `${y}px`;
@@ -169,7 +175,19 @@ function step(days: number) {
 function initToggles() {
   $("btn-earthview").addEventListener("click", () => {
     earthView = !earthView;
-    followId = earthView ? "earth" : followId;
+    if (earthView) {
+      earthRig = {
+        t0: performance.now(),
+        fromPos: scene.camera.position.clone(),
+        fromTgt: scene.controls.target.clone(),
+        settled: false,
+        prevToSun: new THREE.Vector3(),
+        prevLateral: new THREE.Vector3(),
+      };
+      followId = "earth";
+    } else {
+      earthRig = null;
+    }
     $("btn-earthview").setAttribute("aria-pressed", String(earthView));
   });
   $("btn-truescale").addEventListener("click", () => {
@@ -226,6 +244,62 @@ const MOON_PERIOD_DAYS = 27.321661;
 const MOON_DIST_AU = 384400 / 1.495978707e8;
 const MIN_PLANET_PX = 4;
 
+/**
+ * Earth View pose. The camera sits off Earth's night side, displaced
+ * laterally and slightly above the ecliptic, looking at a point near the Sun:
+ * the frame holds Earth's lit crescent limb, the Sun, and the near-sun
+ * planets (transits, conjunctions, retrograde) — the educational point.
+ *
+ * Geometry note: a literal "sun-side" placement is impossible — from between
+ * Earth and the Sun the two bodies sit ~180° apart in sky, so no FOV holds
+ * both. Anti-sunward + lateral offset is the only pose with Earth lit-limb
+ * and Sun in one frame; offsets were tuned by projection sweep (lit fraction
+ * caps at ~8% with the Sun's disk inside the frame) and verified by headless
+ * screenshot. At these distances the decorative Earth disk (~0.011 AU radius)
+ * is large, so the lateral/vertical offsets are also what keep Earth from
+ * eclipsing the Sun.
+ */
+const EARTHVIEW_BACK_AU = 0.05;    // anti-sunward of Earth
+const EARTHVIEW_LAT_AU = 0.03;     // sideways, in the ecliptic
+const EARTHVIEW_UP_AU = 0.012;     // above the ecliptic
+const EARTHVIEW_LOOK_FRACTION = 0.9; // look point: this fraction of Earth→Sun
+const EARTH_ANIM_SEC = 1.2;
+
+interface EarthRig {
+  t0: number; // animation start (performance.now())
+  fromPos: THREE.Vector3;
+  fromTgt: THREE.Vector3;
+  settled: boolean; // true once the fly-in has converged onto the pose
+  // Previous-frame pose basis. Carrying the camera offset in this basis makes
+  // the rig follow Earth around its orbit (the Earth→Sun direction rotates)
+  // and absorbs user OrbitControls motion as-is.
+  prevToSun: THREE.Vector3;
+  prevLateral: THREE.Vector3;
+}
+let earthRig: EarthRig | null = null;
+
+function easeInOutCubic(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function earthViewPose(): {
+  camPos: THREE.Vector3;
+  tgt: THREE.Vector3;
+  toSun: THREE.Vector3;
+  lateral: THREE.Vector3;
+} {
+  const ep = eclToThree(position("earth", clock.jd));
+  const toSun = ep.clone().negate().normalize();
+  const lateral = new THREE.Vector3().crossVectors(toSun, new THREE.Vector3(0, 1, 0)).normalize();
+  const camPos = ep
+    .clone()
+    .addScaledVector(toSun, -EARTHVIEW_BACK_AU)
+    .addScaledVector(lateral, EARTHVIEW_LAT_AU);
+  camPos.y += EARTHVIEW_UP_AU;
+  const tgt = ep.clone().addScaledVector(toSun, EARTHVIEW_LOOK_FRACTION);
+  return { camPos, tgt, toSun, lateral };
+}
+
 interface MeshLike {
   position: { x: number; y: number; z: number };
   scale: { setScalar(s: number): void };
@@ -264,12 +338,50 @@ function updateBodies() {
 
 function updateCamera() {
   if (earthView) {
-    const e = position("earth", clock.jd);
-    const ep = eclToThree(e);
-    const outward = ep.clone().normalize();
-    scene.camera.position.copy(ep.clone().add(outward.multiplyScalar(0.02)));
-    scene.controls.target.copy(ep.clone().add(outward.multiplyScalar(-10))); // look toward Sun
+    if (!earthRig) return;
+    const pose = earthViewPose();
+    const anim = (performance.now() - earthRig.t0) / 1000 / EARTH_ANIM_SEC;
+    if (anim < 1) {
+      // Cinematic fly-in to the Earth-View pose.
+      const k = easeInOutCubic(Math.max(0, anim));
+      scene.camera.position.lerpVectors(earthRig.fromPos, pose.camPos, k);
+      scene.controls.target.lerpVectors(earthRig.fromTgt, pose.tgt, k);
+    } else if (!earthRig.settled) {
+      // First frame at/past the end of the fly-in — a single long frame can
+      // skip the whole animation. Snap onto the pose so the free-orbit rig
+      // starts from the correct camera↔target offset.
+      earthRig.settled = true;
+      scene.camera.position.copy(pose.camPos);
+      scene.controls.target.copy(pose.tgt);
+      earthRig.prevToSun.copy(pose.toSun);
+      earthRig.prevLateral.copy(pose.lateral);
+    } else {
+      // Free orbit: carry the current camera offset in the previous pose
+      // basis and re-express it in the current basis. The rig then follows
+      // Earth around its orbit while OrbitControls stays live for the user.
+      const prevUp = new THREE.Vector3().crossVectors(earthRig.prevLateral, earthRig.prevToSun);
+      const off = scene.camera.position.clone().sub(scene.controls.target);
+      const a = off.dot(earthRig.prevToSun);
+      const b = off.dot(earthRig.prevLateral);
+      const c = off.dot(prevUp);
+      const up = new THREE.Vector3().crossVectors(pose.lateral, pose.toSun);
+      scene.camera.position
+        .copy(pose.tgt)
+        .addScaledVector(pose.toSun, a)
+        .addScaledVector(pose.lateral, b)
+        .addScaledVector(up, c);
+      scene.controls.target.copy(pose.tgt);
+      earthRig.prevToSun.copy(pose.toSun);
+      earthRig.prevLateral.copy(pose.lateral);
+    }
     scene.controls.update();
+    if (DEBUG) {
+      const n = eclToThree(position("earth", clock.jd)).project(scene.camera);
+      document.title =
+        `cam ${scene.camera.position.x.toFixed(3)},${scene.camera.position.y.toFixed(3)},${scene.camera.position.z.toFixed(3)}` +
+        ` tgt ${scene.controls.target.x.toFixed(3)},${scene.controls.target.y.toFixed(3)},${scene.controls.target.z.toFixed(3)}` +
+        ` anim ${anim.toFixed(2)} earthNDC ${n.x.toFixed(2)},${n.y.toFixed(2)}`;
+    }
     return;
   }
   if (followId) {
@@ -290,6 +402,12 @@ async function boot() {
   initTransport();
   initToggles();
   initAbout();
+
+  // Shareable deep links: ?view=earth opens Earth view, &scale=true enables
+  // true scale (also used for headless screenshot verification).
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("view") === "earth") $("btn-earthview").click();
+  if (qs.get("scale") === "true") $("btn-truescale").click();
 
   canvas.addEventListener("pointerdown", (ev) => {
     if (ev.pointerType === "mouse" && ev.button !== 0) return;
